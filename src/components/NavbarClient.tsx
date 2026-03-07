@@ -67,14 +67,14 @@ export default function NavbarClient() {
             <Image
               src="/greenmach-logo.png"
               alt="GreenMech Automation logo"
-              width={56}
-              height={56}
+              width={72}
+              height={72}
               priority
-              className="w-14 h-14 shrink-0 object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] hover:animate-[spin_5s_linear_infinite]"
+              className="w-[72px] h-[72px] shrink-0 object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite]"
             />
             <div className="text-left leading-tight">
-              <span className="block text-[#1B72B8] font-bold text-xl" style={DISPLAY}>GreenMech</span>
-              <span className="block text-[#F47920] text-[14px] font-medium tracking-widest uppercase">Automation</span>
+              <span className="block text-[#1B72B8] font-bold text-3xl" style={DISPLAY}>GreenMech</span>
+              <span className="block text-[#F47920] text-lg font-medium tracking-widest uppercase">Automation</span>
             </div>
           </a>
 
