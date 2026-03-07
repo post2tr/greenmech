@@ -69,7 +69,7 @@ export default function NavbarClient() {
               width={72}
               height={72}
               priority
-              className="w-[72px] h-[72px] shrink-0 object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite]"
+              className="w-[72px] h-[72px] shrink-0 object-cover rounded-full overflow-hidden drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite]"
             />
             <div className="text-left leading-tight">
               <span className="block text-[#1B72B8] font-bold text-3xl" style={DISPLAY}>GreenMech</span>

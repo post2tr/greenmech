@@ -770,7 +770,7 @@ export default function Home() {
             {/* Brand */}
             <div className="md:col-span-2">
               <div className="flex items-center gap-2.5 mb-5">
-                <Image src="/greenmech-logo.png" alt="GreenMech logo" width={72} height={72} loading="lazy" className="w-[72px] h-[72px] shrink-0 object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite]" />
+                <Image src="/greenmech-logo.png" alt="GreenMech logo" width={72} height={72} loading="lazy" className="w-[72px] h-[72px] shrink-0 object-cover rounded-full overflow-hidden drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite]" />
                 <div>
                   <span className="block text-white font-bold text-3xl" style={DISPLAY}>GreenMech Automation</span>
                   <span className="block text-[#F47920] text-xl font-medium tracking-wider">Perfection in Precision</span>
