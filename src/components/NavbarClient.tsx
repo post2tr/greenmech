@@ -4,15 +4,15 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 
 const NAV_LINKS = [
-  { label: "Home",         href: "home"         },
-  { label: "About",        href: "about"        },
-  { label: "Industries",   href: "industries"   },
+  { label: "Home", href: "home" },
+  { label: "About", href: "about" },
+  { label: "Industries", href: "industries" },
   { label: "Capabilities", href: "capabilities" },
-  { label: "Machinery",    href: "machinery"    },
-  { label: "Quality",      href: "quality"      },
-  { label: "Why Us",       href: "why-us"       },
-  { label: "Portfolio",    href: "portfolio"    },
-  { label: "Contact",      href: "contact"      },
+  { label: "Machinery", href: "machinery" },
+  { label: "Quality", href: "quality" },
+  { label: "Why Us", href: "why-us" },
+  { label: "Portfolio", href: "portfolio" },
+  { label: "Contact", href: "contact" },
 ];
 
 const DISPLAY = { fontFamily: "var(--font-rajdhani)", textWrap: "balance" as const } as const;
@@ -49,11 +49,10 @@ export default function NavbarClient() {
 
   return (
     <nav
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled
           ? "bg-[#071523]/95 backdrop-blur-md shadow-xl shadow-black/40 border-b border-white/5"
           : "bg-transparent"
-      }`}
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
@@ -65,7 +64,7 @@ export default function NavbarClient() {
             className="flex items-center gap-2.5 group"
           >
             <Image
-              src="/greenmach-logo.png"
+              src="/greenmech-logo.png"
               alt="GreenMech Automation logo"
               width={72}
               height={72}

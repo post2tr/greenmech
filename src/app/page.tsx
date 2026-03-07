@@ -104,26 +104,26 @@ function IconCheckCircle({ className = "w-6 h-6" }: { className?: string }) {
 // ─────────────────────────────────────────────
 
 const NAV_LINKS = [
-  { label: "Home",         href: "home"         },
-  { label: "About",        href: "about"        },
-  { label: "Industries",   href: "industries"   },
+  { label: "Home", href: "home" },
+  { label: "About", href: "about" },
+  { label: "Industries", href: "industries" },
   { label: "Capabilities", href: "capabilities" },
-  { label: "Machinery",    href: "machinery"    },
-  { label: "Quality",      href: "quality"      },
-  { label: "Why Us",       href: "why-us"       },
-  { label: "Portfolio",    href: "portfolio"    },
-  { label: "Contact",      href: "contact"      },
+  { label: "Machinery", href: "machinery" },
+  { label: "Quality", href: "quality" },
+  { label: "Why Us", href: "why-us" },
+  { label: "Portfolio", href: "portfolio" },
+  { label: "Contact", href: "contact" },
 ];
 
 const INDUSTRIES = [
-  { name: "Automation",                  desc: "Precision components for automation systems.",              img: "/indus-automation.jpeg"  },
-  { name: "Wind Energy",                 desc: "High-precision parts for wind turbine applications.",       img: "/indus-windenergy.jpeg"  },
-  { name: "Jigs & Fixtures",             desc: "Custom jigs and fixtures for manufacturing processes.",     img: "/indus-jigs.jpeg"        },
-  { name: "Precision Surface Grinding",  desc: "Components requiring precise surface grinding.",           img: "/indus-precision.jpeg"   },
-  { name: "Oil & Gas",                   desc: "Durable components for the oil and gas industry.",         img: "/indus-oilgas.jpeg"      },
-  { name: "Valve Components",            desc: "Precision-engineered valve components.",                   img: "/indus-value.jpeg"       },
-  { name: "Aerospace",                   desc: "High-precision parts for aerospace applications.",         img: "/indus-aerospace.jpeg"   },
-  { name: "Automobiles",                 desc: "Precision components for automobile parts.",               img: "/indus-automobiles.jpeg" },
+  { name: "Automation", desc: "Precision components for automation systems.", img: "/indus-automation.jpeg" },
+  { name: "Wind Energy", desc: "High-precision parts for wind turbine applications.", img: "/indus-windenergy.jpeg" },
+  { name: "Jigs & Fixtures", desc: "Custom jigs and fixtures for manufacturing processes.", img: "/indus-jigs.jpeg" },
+  { name: "Precision Surface Grinding", desc: "Components requiring precise surface grinding.", img: "/indus-precision.jpeg" },
+  { name: "Oil & Gas", desc: "Durable components for the oil and gas industry.", img: "/indus-oilgas.jpeg" },
+  { name: "Valve Components", desc: "Precision-engineered valve components.", img: "/indus-value.jpeg" },
+  { name: "Aerospace", desc: "High-precision parts for aerospace applications.", img: "/indus-aerospace.jpeg" },
+  { name: "Automobiles", desc: "Precision components for automobile parts.", img: "/indus-automobiles.jpeg" },
 ];
 
 const CAPABILITIES = [
@@ -167,10 +167,10 @@ const MACHINERY_CATEGORIES = [
     desc: "High-precision vertical machining centers for complex multi-axis milling operations with exceptional positional accuracy.",
     color: "#1B72B8",
     machines: [
-      { no: 1,  name: "VMC", make: "COSMOS CVM 800",     size: "800 × 500 × 500 mm",  qty: 7 },
-      { no: 2,  name: "VMC", make: "COSMOS CVM 1160",    size: "1100 × 650 × 600 mm", qty: 4 },
-      { no: 3,  name: "VMC", make: "BFW MODEL – BMV-70", size: "1600 × 840 × 800 mm", qty: 1 },
-      { no: 4,  name: "VMC", make: "HURCO VMX-42",       size: "1060 × 610 × 600 mm", qty: 1 },
+      { no: 1, name: "VMC", make: "COSMOS CVM 800", size: "800 × 500 × 500 mm", qty: 7 },
+      { no: 2, name: "VMC", make: "COSMOS CVM 1160", size: "1100 × 650 × 600 mm", qty: 4 },
+      { no: 3, name: "VMC", make: "BFW MODEL – BMV-70", size: "1600 × 840 × 800 mm", qty: 1 },
+      { no: 4, name: "VMC", make: "HURCO VMX-42", size: "1060 × 610 × 600 mm", qty: 1 },
     ],
   },
   {
@@ -180,11 +180,11 @@ const MACHINERY_CATEGORIES = [
     desc: "Precision CNC turning centers and HMI-controlled surface grinding machines delivering superior flatness and finish quality.",
     color: "#F47920",
     machines: [
-      { no: 5,  name: "CNC Turning",     make: "LMW LL 20T L5",              size: "Dia. 250 × 500 mm L",  qty: 1 },
-      { no: 6,  name: "Surface Grinding", make: "LIVNICA KIKINDA – YUGOSLAVIA", size: "1500 × 600 × 500 mm", qty: 1 },
-      { no: 7,  name: "Surface Grinding", make: "COSMOS",                      size: "1000 × 500 × 400 mm", qty: 1 },
-      { no: 8,  name: "Surface Grinding", make: "ELB",                         size: "1000 × 350 × 400 mm", qty: 1 },
-      { no: 9,  name: "Surface Grinding", make: "HITACHI – JAPAN",             size: "1000 × 300 × 300 mm", qty: 1 },
+      { no: 5, name: "CNC Turning", make: "LMW LL 20T L5", size: "Dia. 250 × 500 mm L", qty: 1 },
+      { no: 6, name: "Surface Grinding", make: "LIVNICA KIKINDA – YUGOSLAVIA", size: "1500 × 600 × 500 mm", qty: 1 },
+      { no: 7, name: "Surface Grinding", make: "COSMOS", size: "1000 × 500 × 400 mm", qty: 1 },
+      { no: 8, name: "Surface Grinding", make: "ELB", size: "1000 × 350 × 400 mm", qty: 1 },
+      { no: 9, name: "Surface Grinding", make: "HITACHI – JAPAN", size: "1000 × 300 × 300 mm", qty: 1 },
     ],
   },
   {
@@ -194,30 +194,30 @@ const MACHINERY_CATEGORIES = [
     desc: "Versatile DRO-equipped and conventional milling machines for precise and repeatable component manufacture.",
     color: "#10B981",
     machines: [
-      { no: 10, name: "M1TR DRO Milling",   make: "ESTEEM – TAIWAN",     size: "850 × 400 × 300 mm",  qty: 4 },
-      { no: 11, name: "Vertical Milling",    make: "OKK – Japan",         size: "1000 × 450 × 400 mm", qty: 1 },
-      { no: 12, name: "Universal Milling",   make: "HMT",                 size: "1000 × 450 × 400 mm", qty: 1 },
-      { no: 13, name: "Horizontal Milling",  make: "TOYODA – JAPAN",      size: "800 × 400 × 350 mm",  qty: 1 },
-      { no: 14, name: "Vertical Milling",    make: "HOWA SANGYO – JAPAN", size: "700 × 350 × 300 mm",  qty: 1 },
+      { no: 10, name: "M1TR DRO Milling", make: "ESTEEM – TAIWAN", size: "850 × 400 × 300 mm", qty: 4 },
+      { no: 11, name: "Vertical Milling", make: "OKK – Japan", size: "1000 × 450 × 400 mm", qty: 1 },
+      { no: 12, name: "Universal Milling", make: "HMT", size: "1000 × 450 × 400 mm", qty: 1 },
+      { no: 13, name: "Horizontal Milling", make: "TOYODA – JAPAN", size: "800 × 400 × 350 mm", qty: 1 },
+      { no: 14, name: "Vertical Milling", make: "HOWA SANGYO – JAPAN", size: "700 × 350 × 300 mm", qty: 1 },
     ],
   },
 ];
 
 const QUALITY_INSTRUMENTS = [
   { name: "Plain & Thread Plug Gauges", desc: "Used to check the lower size limit of a hole. Precise and reliable accuracy of internal threads — essential for all threaded parts." },
-  { name: "Micrometers",                desc: "Standard & Digital options for fine measurements (0–150 mm) with superior repeatability and accuracy." },
-  { name: "2D Height Master",           desc: "For calibrating and inspecting vertical measurements. High precision guaranteed across all setups." },
-  { name: "Surface Table",              desc: "Provides a flat reference plane for dimensional measurement and inspection of all machined components." },
-  { name: "Digital Calipers",           desc: "Versatile tool for measuring internal and external dimensions with instant digital accuracy readout." },
-  { name: "Bore Dial Gauges",           desc: "Ensuring internal bore precision across a measurement range of 6–150 mm." },
+  { name: "Micrometers", desc: "Standard & Digital options for fine measurements (0–150 mm) with superior repeatability and accuracy." },
+  { name: "2D Height Master", desc: "For calibrating and inspecting vertical measurements. High precision guaranteed across all setups." },
+  { name: "Surface Table", desc: "Provides a flat reference plane for dimensional measurement and inspection of all machined components." },
+  { name: "Digital Calipers", desc: "Versatile tool for measuring internal and external dimensions with instant digital accuracy readout." },
+  { name: "Bore Dial Gauges", desc: "Ensuring internal bore precision across a measurement range of 6–150 mm." },
 ];
 
 const WHY_CHOOSE = [
-  { title: "Deep Industry Expertise",    desc: "Decades of hands-on experience in precision machining across diverse industrial sectors.",                            Icon: IconAward    },
-  { title: "Advanced Technology",        desc: "Cutting-edge CNC & VMC machines from global manufacturers ensure exceptional accuracy.",                             Icon: IconCpu      },
-  { title: "Uncompromising Quality",     desc: "Rigorous multi-stage inspections with calibrated instruments guarantee defect-free components.",                     Icon: IconShield   },
-  { title: "Customized Solutions",       desc: "Tailored machining solutions precisely engineered to meet your unique production requirements.",                     Icon: IconSettings },
-  { title: "On-Time Delivery",           desc: "Streamlined production workflow ensures consistent, reliable on-time project completion.",                           Icon: IconClock    },
+  { title: "Deep Industry Expertise", desc: "Decades of hands-on experience in precision machining across diverse industrial sectors.", Icon: IconAward },
+  { title: "Advanced Technology", desc: "Cutting-edge CNC & VMC machines from global manufacturers ensure exceptional accuracy.", Icon: IconCpu },
+  { title: "Uncompromising Quality", desc: "Rigorous multi-stage inspections with calibrated instruments guarantee defect-free components.", Icon: IconShield },
+  { title: "Customized Solutions", desc: "Tailored machining solutions precisely engineered to meet your unique production requirements.", Icon: IconSettings },
+  { title: "On-Time Delivery", desc: "Streamlined production workflow ensures consistent, reliable on-time project completion.", Icon: IconClock },
 ];
 
 const PORTFOLIO_IMAGES = [
@@ -328,10 +328,10 @@ export default function Home() {
                 </p>
                 <div className="grid grid-cols-2 gap-3 mb-8">
                   {[
-                    ["GSTIN",          "33AAXFG6115F1ZC"],
-                    ["Location",       "Coimbatore, Tamil Nadu"],
+                    ["GSTIN", "33AAXFG6115F1ZC"],
+                    ["Location", "Coimbatore, Tamil Nadu"],
                     ["Specialization", "CNC · VMC · Grinding"],
-                    ["Certification",  "ISO 9001 – TUV India"],
+                    ["Certification", "ISO 9001 – TUV India"],
                   ].map(([label, value]) => (
                     <div key={label} className="bg-[#EFF7FF] rounded-lg p-3.5 border border-[#C4D9EE]">
                       <div className="text-[10px] text-[#6888AA] uppercase tracking-widest mb-1">{label}</div>
@@ -458,9 +458,9 @@ export default function Home() {
               </p>
               <div className="flex items-center justify-center gap-10 mt-8">
                 {[
-                  { value: "14",  label: "Machine Models" },
-                  { value: "26+", label: "Total Units"    },
-                  { value: "3",   label: "Categories"     },
+                  { value: "14", label: "Machine Models" },
+                  { value: "26+", label: "Total Units" },
+                  { value: "3", label: "Categories" },
                 ].map((s) => (
                   <div key={s.label}>
                     <div className="text-2xl font-bold text-[#F47920]" style={DISPLAY}>{s.value}</div>
@@ -656,8 +656,8 @@ export default function Home() {
             </h2>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               {[
-                { src: "/teal.jpeg",     alt: "TEAL – Titan Engineering & Automation Limited" },
-                { src: "/indo-mim.jpeg", alt: "INDO-MIM – Complexity Simplified"              },
+                { src: "/teal.jpeg", alt: "TEAL – Titan Engineering & Automation Limited" },
+                { src: "/indo-mim.jpeg", alt: "INDO-MIM – Complexity Simplified" },
               ].map((c) => (
                 <div
                   key={c.src}
@@ -770,7 +770,7 @@ export default function Home() {
             {/* Brand */}
             <div className="md:col-span-2">
               <div className="flex items-center gap-2.5 mb-5">
-                <Image src="/greenmach-logo.png" alt="GreenMech logo" width={72} height={72} loading="lazy" className="w-[72px] h-[72px] shrink-0 object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite]" />
+                <Image src="/greenmech-logo.png" alt="GreenMech logo" width={72} height={72} loading="lazy" className="w-[72px] h-[72px] shrink-0 object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite]" />
                 <div>
                   <span className="block text-white font-bold text-3xl" style={DISPLAY}>GreenMech Automation</span>
                   <span className="block text-[#F47920] text-xl font-medium tracking-wider">Perfection in Precision</span>

@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     description: SITE_DESC,
     images: [
       {
-        url: "/greenmach-logo.png",
+        url: "/greenmech-logo.png",
         width: 512,
         height: 512,
         alt: "GreenMech Automation – Precision Machining Coimbatore",
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: SITE_TITLE,
     description: SITE_DESC,
-    images: ["/greenmach-logo.png"],
+    images: ["/greenmech-logo.png"],
   },
 };
 
@@ -98,8 +98,8 @@ const LD_JSON = {
   name: "GreenMech Automation",
   description: SITE_DESC,
   url: SITE_URL,
-  logo: `${SITE_URL}/greenmach-logo.png`,
-  image: `${SITE_URL}/greenmach-logo.png`,
+  logo: `${SITE_URL}/greenmech-logo.png`,
+  image: `${SITE_URL}/greenmech-logo.png`,
   telephone: ["+919566657428", "+919384947902"],
   email: "greenmechcbe@gmail.com",
   taxID: "33AAXFG6115F1ZC",
