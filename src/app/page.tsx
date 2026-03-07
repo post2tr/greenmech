@@ -658,10 +658,11 @@ export default function Home() {
               {[
                 { src: "/teal.jpeg", alt: "TEAL – Titan Engineering & Automation Limited" },
                 { src: "/indo-mim.jpeg", alt: "INDO-MIM – Complexity Simplified" },
+                { src: "/sfo-technologies.png", alt: "SFO Technologies – A NeST Group Company", customClass: "h-24" },
               ].map((c) => (
                 <div
                   key={c.src}
-                  className="bg-white backdrop-blur-sm border border-white/20 rounded-2xl px-10 py-7 text-center hover:scale-105 hover:shadow-2xl hover:shadow-black/40 transition-[transform,box-shadow] duration-300 min-w-65"
+                  className="bg-white backdrop-blur-sm border border-white/20 rounded-2xl px-10 py-7 flex items-center justify-center text-center hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/40 transition-[transform,box-shadow] duration-300 min-w-[260px] h-[130px]"
                 >
                   <Image
                     src={c.src}
@@ -669,7 +670,7 @@ export default function Home() {
                     width={200}
                     height={56}
                     loading="lazy"
-                    className="h-14 w-auto mx-auto object-contain"
+                    className={`${c.customClass || "h-14"} w-auto max-w-full max-h-full object-contain`}
                   />
                 </div>
               ))}
