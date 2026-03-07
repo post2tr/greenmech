@@ -773,7 +773,7 @@ export default function Home() {
                 <Image src="/greenmech-logo.png" alt="GreenMech logo" width={72} height={72} loading="lazy" className="w-[72px] h-[72px] shrink-0 object-cover rounded-full overflow-hidden drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite]" />
                 <div>
                   <span className="block text-white font-bold text-3xl" style={DISPLAY}>GreenMech Automation</span>
-                  <span className="block text-[#F47920] text-xl font-medium tracking-wider">Perfection in Precision</span>
+                  <span className="block text-[#F47920] text-xl font-bold tracking-wider">Perfection in Precision</span>
                 </div>
               </div>
               <p className="text-white/40 text-sm leading-relaxed max-w-xs mb-5">

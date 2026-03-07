@@ -50,8 +50,8 @@ export default function NavbarClient() {
   return (
     <nav
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled
-          ? "bg-[#071523]/95 backdrop-blur-md shadow-xl shadow-black/40 border-b border-white/5"
-          : "bg-transparent"
+        ? "bg-[#071523]/95 backdrop-blur-md shadow-xl shadow-black/40 border-b border-white/5"
+        : "bg-transparent"
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,7 +73,7 @@ export default function NavbarClient() {
             />
             <div className="text-left leading-tight">
               <span className="block text-[#1B72B8] font-bold text-3xl" style={DISPLAY}>GreenMech</span>
-              <span className="block text-[#F47920] text-lg font-medium tracking-widest uppercase">Automation</span>
+              <span className="block text-[#F47920] text-lg font-bold tracking-widest uppercase">Automation</span>
             </div>
           </a>
 
