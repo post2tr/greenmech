@@ -663,30 +663,23 @@ export default function Home() {
                   { src: "/palakkad-surgical.png", alt: "Palakkad Surgical Industries (PSI Medical)" },
                   { src: "/premier-evolvics.png", alt: "Premier Evolvics", customClass: "h-12" },
                   { src: "/alveonic.png", alt: "Alveonic Medical Systems", customClass: "h-16" },
-                  {
-                    src: "/dutch-plantin.png",
-                    alt: "Dutch Plantin Coir India",
-                    customClass: "h-14",
-                    wrapClass: "bg-[#0b2d1d] px-4 py-2.5 rounded-xl",
-                  },
+                  { src: "/dutch-plantin-logo.png", alt: "Dutch Plantin Coir India", customClass: "h-14" },
                   { src: "/supercold.png", alt: "Supercold Refrigeration Systems", customClass: "h-16" },
                   { src: "/qq-solutions.webp", alt: "Q and Q Solutions", customClass: "h-24" },
-                ] as Array<{ src: string; alt: string; customClass?: string; wrapClass?: string }>
+                ] as Array<{ src: string; alt: string; customClass?: string }>
               ).map((c) => (
                 <div
                   key={c.src}
                   className="bg-white backdrop-blur-sm border border-white/20 rounded-2xl px-8 py-6 flex items-center justify-center text-center hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/40 transition-[transform,box-shadow] duration-300 h-[130px]"
                 >
-                  <div className={`flex items-center justify-center max-w-full max-h-full ${c.wrapClass || ""}`}>
-                    <Image
-                      src={c.src}
-                      alt={c.alt}
-                      width={200}
-                      height={56}
-                      loading="lazy"
-                      className={`${c.customClass || "h-14"} w-auto max-w-full max-h-full object-contain`}
-                    />
-                  </div>
+                  <Image
+                    src={c.src}
+                    alt={c.alt}
+                    width={200}
+                    height={56}
+                    loading="lazy"
+                    className={`${c.customClass || "h-14"} w-auto max-w-full max-h-full object-contain`}
+                  />
                 </div>
               ))}
             </div>
