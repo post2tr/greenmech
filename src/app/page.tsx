@@ -657,20 +657,25 @@ export default function Home() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {(
                 [
-                  { src: "/teal.jpeg", alt: "TEAL – Titan Engineering & Automation Limited" },
-                  { src: "/sfo-technologies.png", alt: "SFO Technologies – A NeST Group Company", customClass: "h-24" },
-                  { src: "/indo-mim.jpeg", alt: "INDO-MIM – Complexity Simplified" },
-                  { src: "/palakkad-surgical.png", alt: "Palakkad Surgical Industries (PSI Medical)" },
-                  { src: "/premier-evolvics.png", alt: "Premier Evolvics", customClass: "h-12" },
-                  { src: "/alveonic.png", alt: "Alveonic Medical Systems", customClass: "h-16" },
-                  { src: "/dutch-plantin-logo.png", alt: "Dutch Plantin Coir India", customClass: "h-14" },
-                  { src: "/supercold.png", alt: "Supercold Refrigeration Systems", customClass: "h-16" },
-                  { src: "/qq-solutions.webp", alt: "Q and Q Solutions", customClass: "h-24" },
-                ] as Array<{ src: string; alt: string; customClass?: string }>
+                  { src: "/teal.jpeg", alt: "TEAL – Titan Engineering & Automation Limited", href: "https://www.titanteal.com" },
+                  { src: "/sfo-technologies.png", alt: "SFO Technologies – A NeST Group Company", href: "https://sfotechnologies.net", customClass: "h-24" },
+                  { src: "/indo-mim.jpeg", alt: "INDO-MIM – Complexity Simplified", href: "https://www.indo-mim.com" },
+                  { src: "/palakkad-surgical.png", alt: "Palakkad Surgical Industries (PSI Medical)", href: "https://psimedical.net" },
+                  { src: "/premier-evolvics.png", alt: "Premier Evolvics", href: "https://www.premierevolvics.com", customClass: "h-12" },
+                  { src: "/alveonic.png", alt: "Alveonic Medical Systems", href: "https://www.alveonic.com", customClass: "h-16" },
+                  { src: "/dutch-plantin-logo.png", alt: "Dutch Plantin Coir India", href: "https://www.dutchplantin.com", customClass: "h-14" },
+                  { src: "/supercold.png", alt: "Supercold Refrigeration Systems", href: "https://supercoldindia.com", customClass: "h-16" },
+                  { src: "/qq-solutions.webp", alt: "Q and Q Solutions", href: "https://qqsworld.com", customClass: "h-24" },
+                ] as Array<{ src: string; alt: string; href: string; customClass?: string }>
               ).map((c) => (
-                <div
+                <a
                   key={c.src}
-                  className="bg-white backdrop-blur-sm border border-white/20 rounded-2xl px-8 py-6 flex items-center justify-center text-center hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/40 transition-[transform,box-shadow] duration-300 h-[130px]"
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${c.alt} website`}
+                  title={c.alt}
+                  className="bg-white backdrop-blur-sm border border-white/20 rounded-2xl px-8 py-6 flex items-center justify-center text-center hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/40 transition-[transform,box-shadow] duration-300 h-[130px] cursor-pointer"
                 >
                   <Image
                     src={c.src}
@@ -680,7 +685,7 @@ export default function Home() {
                     loading="lazy"
                     className={`${c.customClass || "h-14"} w-auto max-w-full max-h-full object-contain`}
                   />
-                </div>
+                </a>
               ))}
             </div>
           </div>
