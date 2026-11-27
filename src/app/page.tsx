@@ -1,7 +1,18 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import NavbarClient from "@/components/NavbarClient";
 import HeroSection from "@/components/HeroSection";
+import {
+  CAPABILITIES,
+  CONTACT_INFO,
+  FAQS,
+  INDUSTRIES,
+  MACHINERY_CATEGORIES,
+  NAV_LINKS,
+  PORTFOLIO_ITEMS,
+  QUALITY_INSTRUMENTS,
+} from "@/data/siteData";
 
 const PortfolioSection = dynamic(() => import("@/components/PortfolioSection"));
 const ContactForm = dynamic(() => import("@/components/ContactForm"));
@@ -99,119 +110,6 @@ function IconCheckCircle({ className = "w-6 h-6" }: { className?: string }) {
   );
 }
 
-// ─────────────────────────────────────────────
-// Data
-// ─────────────────────────────────────────────
-
-const NAV_LINKS = [
-  { label: "Home", href: "home" },
-  { label: "About", href: "about" },
-  { label: "Industries", href: "industries" },
-  { label: "Capabilities", href: "capabilities" },
-  { label: "Machinery", href: "machinery" },
-  { label: "Quality", href: "quality" },
-  { label: "Why Us", href: "why-us" },
-  { label: "Portfolio", href: "portfolio" },
-  { label: "Contact", href: "contact" },
-];
-
-const INDUSTRIES = [
-  { name: "Automation", desc: "Precision components for automation systems.", img: "/indus-automation.jpeg" },
-  { name: "Wind Energy", desc: "High-precision parts for wind turbine applications.", img: "/indus-windenergy.jpeg" },
-  { name: "Jigs & Fixtures", desc: "Custom jigs and fixtures for manufacturing processes.", img: "/indus-jigs.jpeg" },
-  { name: "Precision Surface Grinding", desc: "Components requiring precise surface grinding.", img: "/indus-precision.jpeg" },
-  { name: "Oil & Gas", desc: "Durable components for the oil and gas industry.", img: "/indus-oilgas.jpeg" },
-  { name: "Valve Components", desc: "Precision-engineered valve components.", img: "/indus-value.jpeg" },
-  { name: "Aerospace", desc: "High-precision parts for aerospace applications.", img: "/indus-aerospace.jpeg" },
-  { name: "Automobiles", desc: "Precision components for automobile parts.", img: "/indus-automobiles.jpeg" },
-];
-
-const CAPABILITIES = [
-  {
-    name: "VMC Machining",
-    specs: ["800 × 500 × 500 mm", "1100 × 650 × 600 mm", "1600 × 840 × 800 mm"],
-    desc: "Vertical Machining Centers for complex multi-axis milling operations with exceptional positional accuracy.",
-    img: "/01-cap-VMC%20Machining.png",
-  },
-  {
-    name: "Surface Grinding with HMI",
-    specs: ["1500 × 600 × 600 mm", "1200 × 400 × 400 mm", "900 × 300 × 300 mm"],
-    desc: "HMI-controlled precision surface grinding delivering superior flatness and surface finish quality.",
-    img: "/02-cap-Surface%20Grinding.png",
-  },
-  {
-    name: "CNC Machining",
-    specs: ["Dia. 250 × 500 mm Length", "Chuck Bore Dia. 65 mm"],
-    desc: "CNC turning for precise cylindrical components, profiles, and complex rotational geometries.",
-    img: "/03-cap-CNC%20Machining.png",
-  },
-  {
-    name: "Heavy Rough Milling",
-    specs: ["1600 × 400 × 400 mm"],
-    desc: "Heavy-duty milling capability for large workpieces requiring significant material removal.",
-    img: "/04-cap-Heavy%20Rough%20Milling.png",
-  },
-  {
-    name: "M1TR Machining",
-    specs: ["850 × 400 × 300 mm"],
-    desc: "DRO-equipped milling machines for versatile, precise machining of complex components.",
-    img: "/05-cap-M1TR%20Machining.png",
-  },
-];
-
-const MACHINERY_CATEGORIES = [
-  {
-    id: "vmc",
-    label: "VMC Machining Centers",
-    watermark: "VMC",
-    desc: "High-precision vertical machining centers for complex multi-axis milling operations with exceptional positional accuracy.",
-    color: "#1B72B8",
-    machines: [
-      { no: 1, name: "VMC", make: "COSMOS CVM 800", size: "800 × 500 × 500 mm", qty: 7 },
-      { no: 2, name: "VMC", make: "COSMOS CVM 1160", size: "1100 × 650 × 600 mm", qty: 4 },
-      { no: 3, name: "VMC", make: "BFW MODEL – BMV-70", size: "1600 × 840 × 800 mm", qty: 1 },
-      { no: 4, name: "VMC", make: "HURCO VMX-42", size: "1060 × 610 × 600 mm", qty: 1 },
-    ],
-  },
-  {
-    id: "turning-grinding",
-    label: "Turning & Surface Grinding",
-    watermark: "CNC",
-    desc: "Precision CNC turning centers and HMI-controlled surface grinding machines delivering superior flatness and finish quality.",
-    color: "#F47920",
-    machines: [
-      { no: 5, name: "CNC Turning", make: "LMW LL 20T L5", size: "Dia. 250 × 500 mm L", qty: 1 },
-      { no: 6, name: "Surface Grinding", make: "LIVNICA KIKINDA – YUGOSLAVIA", size: "1500 × 600 × 500 mm", qty: 1 },
-      { no: 7, name: "Surface Grinding", make: "COSMOS", size: "1000 × 500 × 400 mm", qty: 1 },
-      { no: 8, name: "Surface Grinding", make: "ELB", size: "1000 × 350 × 400 mm", qty: 1 },
-      { no: 9, name: "Surface Grinding", make: "HITACHI – JAPAN", size: "1000 × 300 × 300 mm", qty: 1 },
-    ],
-  },
-  {
-    id: "milling",
-    label: "Milling Machines",
-    watermark: "MILL",
-    desc: "Versatile DRO-equipped and conventional milling machines for precise and repeatable component manufacture.",
-    color: "#10B981",
-    machines: [
-      { no: 10, name: "M1TR DRO Milling", make: "ESTEEM – TAIWAN", size: "850 × 400 × 300 mm", qty: 4 },
-      { no: 11, name: "Vertical Milling", make: "OKK – Japan", size: "1000 × 450 × 400 mm", qty: 1 },
-      { no: 12, name: "Universal Milling", make: "HMT", size: "1000 × 450 × 400 mm", qty: 1 },
-      { no: 13, name: "Horizontal Milling", make: "TOYODA – JAPAN", size: "800 × 400 × 350 mm", qty: 1 },
-      { no: 14, name: "Vertical Milling", make: "HOWA SANGYO – JAPAN", size: "700 × 350 × 300 mm", qty: 1 },
-    ],
-  },
-];
-
-const QUALITY_INSTRUMENTS = [
-  { name: "Plain & Thread Plug Gauges", desc: "Used to check the lower size limit of a hole. Precise and reliable accuracy of internal threads — essential for all threaded parts." },
-  { name: "Micrometers", desc: "Standard & Digital options for fine measurements (0–150 mm) with superior repeatability and accuracy." },
-  { name: "2D Height Master", desc: "For calibrating and inspecting vertical measurements. High precision guaranteed across all setups." },
-  { name: "Surface Table", desc: "Provides a flat reference plane for dimensional measurement and inspection of all machined components." },
-  { name: "Digital Calipers", desc: "Versatile tool for measuring internal and external dimensions with instant digital accuracy readout." },
-  { name: "Bore Dial Gauges", desc: "Ensuring internal bore precision across a measurement range of 6–150 mm." },
-];
-
 const WHY_CHOOSE = [
   { title: "Deep Industry Expertise", desc: "Decades of hands-on experience in precision machining across diverse industrial sectors.", Icon: IconAward },
   { title: "Advanced Technology", desc: "Cutting-edge CNC & VMC machines from global manufacturers ensure exceptional accuracy.", Icon: IconCpu },
@@ -220,47 +118,30 @@ const WHY_CHOOSE = [
   { title: "On-Time Delivery", desc: "Streamlined production workflow ensures consistent, reliable on-time project completion.", Icon: IconClock },
 ];
 
-const PORTFOLIO_IMAGES = [
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.37%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.37%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.38%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.38%20PM%20(2).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.38%20PM%20(3).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.38%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.39%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.39%20PM%20(2).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.39%20PM%20(3).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.39%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.40%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.40%20PM%20(2).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.40%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.41%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.41%20PM%20(2).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.41%20PM%20(3).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.41%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.42%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.42%20PM%20(2).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.42%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.43%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.43%20PM%20(2).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.43%20PM%20(3).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.43%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.44%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.44%20PM%20(2).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.44%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.45%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.46%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.46%20PM%20(2).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.46%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.47%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.47%20PM%20(2).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.47%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.48%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.48%20PM%20(2).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.48%20PM.jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.49%20PM%20(1).jpeg",
-  "/designportfolio/WhatsApp%20Image%202026-02-22%20at%202.57.49%20PM.jpeg",
+const CUSTOMERS: Array<{ src: string; alt: string; href: string; customClass?: string }> = [
+  { src: "/teal.jpeg", alt: "TEAL – Titan Engineering & Automation Limited", href: "https://www.titanteal.com" },
+  { src: "/sfo-technologies.png", alt: "SFO Technologies – A NeST Group Company", href: "https://sfotechnologies.net", customClass: "h-24" },
+  { src: "/indo-mim.jpeg", alt: "INDO-MIM – Complexity Simplified", href: "https://www.indo-mim.com" },
+  { src: "/palakkad-surgical.png", alt: "Palakkad Surgical Industries (PSI Medical)", href: "https://psimedical.net" },
+  { src: "/premier-evolvics.png", alt: "Premier Evolvics", href: "https://www.premierevolvics.com", customClass: "h-12" },
+  { src: "/alveonic.png", alt: "Alveonic Medical Systems", href: "https://www.alveonic.com", customClass: "h-16" },
+  { src: "/dutch-plantin-logo.png", alt: "Dutch Plantin Coir India", href: "https://www.dutchplantin.com", customClass: "h-14" },
+  { src: "/supercold.png", alt: "Supercold Refrigeration Systems", href: "https://supercoldindia.com", customClass: "h-16" },
+  { src: "/qq-solutions.webp", alt: "Q and Q Solutions", href: "https://qqsworld.com", customClass: "h-24" },
 ];
+
+const FAQ_LD_JSON = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
 
 // ─────────────────────────────────────────────
 // Shared Styles
@@ -273,9 +154,13 @@ const DISPLAY = { fontFamily: "var(--font-rajdhani)", textWrap: "balance" as con
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD_JSON) }}
+      />
       <NavbarClient />
 
-      <main>
+      <main id="main-content">
         {/* ══════════════════════════════════════════
             HERO
         ══════════════════════════════════════════ */}
@@ -294,9 +179,9 @@ export default function Home() {
                   <div className="absolute inset-0 bg-linear-to-br from-[#071523]/60 to-[#1B72B8]/10" />
                   <div className="relative z-10 flex flex-col items-center gap-3">
                     <div className="text-[#1B72B8]/60" aria-hidden="true">
-                      <IconGear className="w-36 h-36 animate-spin-slow" />
+                      <IconGear className="w-36 h-36 animate-spin-slow motion-reduce:animate-none" />
                     </div>
-                    <span className="text-white/30 text-xs font-bold tracking-[0.25em] uppercase">
+                    <span className="text-white/60 text-xs font-bold tracking-[0.25em] uppercase">
                       Precision Engineering
                     </span>
                   </div>
@@ -328,7 +213,7 @@ export default function Home() {
                 </p>
                 <div className="grid grid-cols-2 gap-3 mb-8">
                   {[
-                    ["GSTIN", "33AAXFG6115F1ZC"],
+                    ["GSTIN", CONTACT_INFO.gstin],
                     ["Location", "Coimbatore, Tamil Nadu"],
                     ["Specialization", "CNC · VMC · Grinding"],
                     ["Certification", "ISO 9001 – TUV India"],
@@ -339,12 +224,22 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0C1826] text-white font-semibold rounded-lg hover:bg-[#1B72B8] transition-colors duration-200 text-sm"
-                >
-                  Get in Touch →
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#0C1826] text-white font-semibold rounded-lg hover:bg-[#1B72B8] transition-colors duration-200 text-sm"
+                  >
+                    Get in Touch →
+                  </a>
+                  <a
+                    href={CONTACT_INFO.profilePdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 border border-[#1B72B8] text-[#1B72B8] font-semibold rounded-lg hover:bg-[#EFF7FF] transition-colors duration-200 text-sm"
+                  >
+                    Company Profile (PDF) ↓
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -407,14 +302,14 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {CAPABILITIES.map((cap) => (
-                <div
-                  key={cap.name}
-                  className="rounded-xl overflow-hidden border border-[#C4D9EE] hover:shadow-xl hover:-translate-y-1.5 transition-[transform,box-shadow] duration-300 group bg-white"
+                <article
+                  key={cap.slug}
+                  className="rounded-xl overflow-hidden border border-[#C4D9EE] hover:shadow-xl hover:-translate-y-1.5 transition-[transform,box-shadow] duration-300 group bg-white flex flex-col"
                 >
                   <div className="relative aspect-video overflow-hidden">
                     <Image
                       src={cap.img}
-                      alt={`${cap.name} – GreenMech Automation Coimbatore`}
+                      alt={cap.alt}
                       width={600}
                       height={338}
                       loading="lazy"
@@ -426,9 +321,9 @@ export default function Home() {
                       {cap.name}
                     </h3>
                   </div>
-                  <div className="p-6">
+                  <div className="p-6 flex flex-col flex-1">
                     <p className="text-[#4A6B8C] text-sm mb-5 leading-relaxed">{cap.desc}</p>
-                    <div className="space-y-2.5">
+                    <div className="space-y-2.5 mb-6">
                       {cap.specs.map((spec) => (
                         <div key={spec} className="flex items-center gap-2.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#F47920] shrink-0" />
@@ -436,8 +331,14 @@ export default function Home() {
                         </div>
                       ))}
                     </div>
+                    <Link
+                      href={`/services/${cap.slug}`}
+                      className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B72B8] hover:text-[#F47920] transition-colors"
+                    >
+                      View {cap.name} specs →
+                    </Link>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
@@ -453,7 +354,7 @@ export default function Home() {
               <h2 className="text-4xl lg:text-5xl font-bold text-white section-title-center" style={DISPLAY}>
                 Machinery Showroom
               </h2>
-              <p className="mt-6 text-white/45 max-w-xl mx-auto">
+              <p className="mt-6 text-white/70 max-w-xl mx-auto">
                 A comprehensive fleet of precision machines sourced from world-class global manufacturers.
               </p>
               <div className="flex items-center justify-center gap-10 mt-8">
@@ -463,8 +364,8 @@ export default function Home() {
                   { value: "3", label: "Categories" },
                 ].map((s) => (
                   <div key={s.label}>
-                    <div className="text-2xl font-bold text-[#F47920]" style={DISPLAY}>{s.value}</div>
-                    <div className="text-[11px] text-white/35 tracking-wider uppercase mt-0.5">{s.label}</div>
+                    <div className="text-2xl font-bold text-[#F47920] tabular-nums" style={DISPLAY}>{s.value}</div>
+                    <div className="text-[11px] text-white/60 tracking-wider uppercase mt-0.5">{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -485,6 +386,7 @@ export default function Home() {
                     <div className="absolute -right-16 -top-16 w-72 h-72 rounded-full blur-3xl opacity-20" style={{ background: cat.color }} />
                     <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, ${cat.color} 0%, transparent 60%)` }} />
                     <div
+                      aria-hidden="true"
                       className="absolute right-6 top-1/2 -translate-y-1/2 font-black select-none leading-none"
                       style={{ ...DISPLAY, color: "rgba(255,255,255,0.04)", fontSize: "clamp(56px, 9vw, 108px)" }}
                     >
@@ -494,7 +396,7 @@ export default function Home() {
                       <div className="flex-1 pr-4">
                         <div className="flex items-center gap-2 mb-3">
                           <span
-                            className="inline-flex items-center justify-center w-5 h-5 rounded text-[9px] font-black"
+                            className="inline-flex items-center justify-center w-5 h-5 rounded text-[9px] font-black tabular-nums"
                             style={{ background: cat.color + "30", color: cat.color }}
                           >
                             {String(ci + 1).padStart(2, "0")}
@@ -504,56 +406,69 @@ export default function Home() {
                           </span>
                         </div>
                         <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2 leading-tight" style={DISPLAY}>{cat.label}</h3>
-                        <p className="text-white/40 text-sm max-w-md leading-relaxed hidden sm:block">{cat.desc}</p>
+                        <p className="text-white/70 text-sm max-w-md leading-relaxed hidden sm:block">{cat.desc}</p>
                       </div>
                       <div className="hidden sm:flex flex-col gap-4 items-end shrink-0 ml-auto">
                         <div className="text-right">
-                          <div className="text-4xl font-black leading-none" style={{ ...DISPLAY, color: cat.color }}>
+                          <div className="text-4xl font-black leading-none tabular-nums" style={{ ...DISPLAY, color: cat.color }}>
                             {cat.machines.length}
                           </div>
-                          <div className="text-[10px] uppercase tracking-widest text-white/35 mt-1">Models</div>
+                          <div className="text-[10px] uppercase tracking-widest text-white/60 mt-1">Models</div>
                         </div>
                         <div className="text-right">
-                          <div className="text-3xl font-bold leading-none text-white/20" style={DISPLAY}>
+                          <div className="text-3xl font-bold leading-none text-white/65 tabular-nums" style={DISPLAY}>
                             {cat.machines.reduce((s, m) => s + m.qty, 0)}
                           </div>
-                          <div className="text-[10px] uppercase tracking-widest text-white/35 mt-1">Units</div>
+                          <div className="text-[10px] uppercase tracking-widest text-white/60 mt-1">Units</div>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   <div
-                    className="flex gap-4 overflow-x-auto pb-2"
+                    className="flex gap-4 overflow-x-auto overscroll-x-contain pb-2"
                     style={{ scrollbarWidth: "thin", scrollbarColor: `${cat.color}50 transparent` }}
                   >
                     {cat.machines.map((m) => (
                       <div
                         key={m.no}
-                        className="shrink-0 w-60 rounded-xl overflow-hidden bg-[#0A1628] border border-white/8 hover:border-white/20 hover:shadow-xl transition-[border-color,box-shadow] duration-300 group flex flex-col"
+                        className="shrink-0 w-60 rounded-xl overflow-hidden bg-[#0A1628] border border-white/10 hover:border-white/25 hover:shadow-xl transition-[border-color,box-shadow] duration-300 group flex flex-col"
                       >
                         <div className="h-1" style={{ background: cat.color }} />
+                        {m.img && (
+                          <div className="relative aspect-16/10 bg-[#050D16] overflow-hidden border-b border-white/10">
+                            <Image
+                              src={m.img}
+                              alt={`${m.make} ${m.name} machine at GreenMech Automation Coimbatore`}
+                              width={320}
+                              height={200}
+                              loading="lazy"
+                              sizes="240px"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          </div>
+                        )}
                         <div className="p-5 flex flex-col flex-1">
-                          <div className="text-[10px] font-bold tracking-[0.18em] uppercase mb-3" style={{ color: cat.color }}>
+                          <div className="text-[10px] font-bold tracking-[0.18em] uppercase mb-3 tabular-nums" style={{ color: cat.color }}>
                             #{String(m.no).padStart(2, "0")}
                           </div>
                           <h4 className="text-white font-bold text-[15px] leading-snug mb-1" style={DISPLAY}>{m.name}</h4>
-                          <p className="text-white/40 text-xs leading-relaxed mb-4">{m.make}</p>
-                          <div className="mt-auto pt-4 border-t border-white/8 space-y-2.5">
+                          <p className="text-white/70 text-xs leading-relaxed mb-4">{m.make}</p>
+                          <div className="mt-auto pt-4 border-t border-white/10 space-y-2.5">
                             <div className="flex items-start gap-2">
-                              <svg aria-hidden="true" className="w-3 h-3 text-white/25 mt-0.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                              <svg aria-hidden="true" className="w-3 h-3 text-white/50 mt-0.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" d="M3 9h18M3 15h18M9 3v18M15 3v18" />
                               </svg>
-                              <span className="font-mono text-[11px] text-white/50 leading-relaxed">{m.size}</span>
+                              <span className="font-mono text-[11px] text-white/75 leading-relaxed">{m.size}</span>
                             </div>
                             <div className="flex items-center gap-2">
-                              <svg aria-hidden="true" className="w-3 h-3 text-white/25 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24">
+                              <svg aria-hidden="true" className="w-3 h-3 text-white/50 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24">
                                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                               </svg>
-                              <span className="text-[11px] text-white/50">{m.qty} {m.qty === 1 ? "unit" : "units"}</span>
+                              <span className="text-[11px] text-white/75 tabular-nums">{m.qty} {m.qty === 1 ? "unit" : "units"}</span>
                               {m.qty > 1 && (
                                 <span
-                                  className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full"
+                                  className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums"
                                   style={{ background: cat.color + "28", color: cat.color }}
                                 >
                                   ×{m.qty}
@@ -638,7 +553,7 @@ export default function Home() {
         {/* ══════════════════════════════════════════
             DESIGN PORTFOLIO (Client Component)
         ══════════════════════════════════════════ */}
-        <PortfolioSection images={PORTFOLIO_IMAGES} />
+        <PortfolioSection items={PORTFOLIO_ITEMS} />
 
         {/* ══════════════════════════════════════════
             VALUED CUSTOMERS
@@ -655,19 +570,7 @@ export default function Home() {
               Our Valued Customers
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {(
-                [
-                  { src: "/teal.jpeg", alt: "TEAL – Titan Engineering & Automation Limited", href: "https://www.titanteal.com" },
-                  { src: "/sfo-technologies.png", alt: "SFO Technologies – A NeST Group Company", href: "https://sfotechnologies.net", customClass: "h-24" },
-                  { src: "/indo-mim.jpeg", alt: "INDO-MIM – Complexity Simplified", href: "https://www.indo-mim.com" },
-                  { src: "/palakkad-surgical.png", alt: "Palakkad Surgical Industries (PSI Medical)", href: "https://psimedical.net" },
-                  { src: "/premier-evolvics.png", alt: "Premier Evolvics", href: "https://www.premierevolvics.com", customClass: "h-12" },
-                  { src: "/alveonic.png", alt: "Alveonic Medical Systems", href: "https://www.alveonic.com", customClass: "h-16" },
-                  { src: "/dutch-plantin-logo.png", alt: "Dutch Plantin Coir India", href: "https://www.dutchplantin.com", customClass: "h-14" },
-                  { src: "/supercold.png", alt: "Supercold Refrigeration Systems", href: "https://supercoldindia.com", customClass: "h-16" },
-                  { src: "/qq-solutions.webp", alt: "Q and Q Solutions", href: "https://qqsworld.com", customClass: "h-24" },
-                ] as Array<{ src: string; alt: string; href: string; customClass?: string }>
-              ).map((c) => (
+              {CUSTOMERS.map((c) => (
                 <a
                   key={c.src}
                   href={c.href}
@@ -686,6 +589,41 @@ export default function Home() {
                     className={`${c.customClass || "h-14"} w-auto max-w-full max-h-full object-contain`}
                   />
                 </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════
+            FAQ
+        ══════════════════════════════════════════ */}
+        <section id="faq" className="py-24 bg-[#EFF7FF]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-14">
+              <p className="text-[#1B72B8] text-xs font-bold tracking-widest uppercase mb-3">Common Questions</p>
+              <h2 className="text-4xl lg:text-5xl font-bold text-[#0C1826] section-title-center" style={DISPLAY}>
+                Frequently Asked Questions
+              </h2>
+              <p className="mt-6 text-[#4A6B8C] max-w-xl mx-auto">
+                Key details on our ISO 9001 quality standards, machining capacities, and custom job-work quotes in Coimbatore.
+              </p>
+            </div>
+            <div className="space-y-4">
+              {FAQS.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="group bg-white rounded-xl border border-[#C4D9EE] p-6 open:shadow-md transition-shadow"
+                >
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[#0C1826] text-lg" style={DISPLAY}>
+                    <span>{faq.question}</span>
+                    <span className="text-[#F47920] text-xl font-normal shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 text-[#4A6B8C] text-sm leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </details>
               ))}
             </div>
           </div>
@@ -720,7 +658,19 @@ export default function Home() {
                         Icon: IconMapPin,
                         label: "Address",
                         content: (
-                          <>No: 37, Athipalayam Road,<br />Chinnavedampatti,<br />Coimbatore, Tamil Nadu – 641049</>
+                          <>
+                            <span className="block">
+                              No: 37, Athipalayam Road,<br />Chinnavedampatti,<br />Coimbatore, Tamil Nadu – 641049
+                            </span>
+                            <a
+                              href={CONTACT_INFO.googleMapsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-block mt-2 text-xs font-semibold text-[#F47920] hover:underline"
+                            >
+                              View on Google Maps →
+                            </a>
+                          </>
                         ),
                       },
                       {
@@ -728,8 +678,11 @@ export default function Home() {
                         label: "Phone",
                         content: (
                           <>
-                            <a href="tel:+919566657428" className="block hover:text-[#F47920] transition-colors">+91 95666 57428</a>
-                            <a href="tel:+919384947902" className="block hover:text-[#F47920] transition-colors">+91 93849 47902</a>
+                            {CONTACT_INFO.phones.map((phone) => (
+                              <a key={phone.href} href={phone.href} className="block hover:text-[#F47920] transition-colors">
+                                {phone.display}
+                              </a>
+                            ))}
                           </>
                         ),
                       },
@@ -737,15 +690,15 @@ export default function Home() {
                         Icon: IconMail,
                         label: "Email",
                         content: (
-                          <a href="#contact" className="hover:text-[#F47920] transition-colors">
-                            Use contact form →
+                          <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-[#F47920] transition-colors">
+                            {CONTACT_INFO.email}
                           </a>
                         ),
                       },
                       {
                         Icon: IconFileText,
                         label: "GSTIN",
-                        content: <span className="font-mono">33AAXFG6115F1ZC</span>,
+                        content: <span className="font-mono">{CONTACT_INFO.gstin}</span>,
                       },
                     ].map(({ Icon, label, content }, i) => (
                       <div key={i} className="flex gap-4">
@@ -753,15 +706,15 @@ export default function Home() {
                           <Icon className="w-4.5 h-4.5 text-[#F47920]" />
                         </div>
                         <div>
-                          <div className="text-[10px] text-white/40 uppercase tracking-widest mb-1">{label}</div>
-                          <div className="text-white/75 text-sm leading-relaxed">{content}</div>
+                          <div className="text-[10px] text-white/60 uppercase tracking-widest mb-1">{label}</div>
+                          <div className="text-white/85 text-sm leading-relaxed">{content}</div>
                         </div>
                       </div>
                     ))}
                   </div>
-                  <div className="mt-10 pt-8 border-t border-white/8">
-                    <div className="inline-flex items-center gap-2.5 bg-[#1B72B8]/20 rounded-lg px-4 py-2.5 text-sm text-white/60">
-                      <span className="w-2 h-2 bg-green-400 rounded-full" />
+                  <div className="mt-10 pt-8 border-t border-white/10">
+                    <div className="inline-flex items-center gap-2.5 bg-[#1B72B8]/20 rounded-lg px-4 py-2.5 text-sm text-white/80">
+                      <span className="w-2 h-2 bg-green-400 rounded-full" aria-hidden="true" />
                       ISO 9001 Certified · TUV India
                     </div>
                   </div>
@@ -778,102 +731,54 @@ export default function Home() {
       {/* ══════════════════════════════════════════
           FOOTER
       ══════════════════════════════════════════ */}
-      <footer className="bg-[#050D16] border-t border-white/5">
+      <footer className="bg-[#050D16] border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
             {/* Brand */}
             <div className="md:col-span-2">
               <div className="flex items-center gap-2.5 mb-5">
-                <Image src="/greenmech-logo.png" alt="GreenMech logo" width={72} height={72} loading="lazy" className="w-[72px] h-[72px] shrink-0 object-cover rounded-full overflow-hidden drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite]" />
+                <Image src="/greenmech-logo.png" alt="GreenMech Automation logo" width={72} height={72} loading="lazy" className="w-[72px] h-[72px] shrink-0 object-cover rounded-full overflow-hidden drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite] motion-reduce:animate-none" />
                 <div>
                   <span className="block text-white font-bold text-3xl" style={DISPLAY}>GreenMech Automation</span>
                   <span className="block text-[#F47920] text-xl font-bold tracking-wider">Perfection in Precision</span>
                 </div>
               </div>
-              <p className="text-white/40 text-sm leading-relaxed max-w-xs mb-5">
+              <p className="text-white/70 text-sm leading-relaxed max-w-xs mb-5">
                 Premier provider of CNC, VMC &amp; surface grinding precision machining from Coimbatore, Tamil Nadu, India.
               </p>
-              <div className="flex items-center gap-2 text-xs text-white/30 mb-6">
-                <span className="w-2 h-2 bg-green-400 rounded-full" />
-                ISO 9001 Certified &nbsp;·&nbsp; GSTIN: 33AAXFG6115F1ZC
+              <div className="flex items-center gap-2 text-xs text-white/60">
+                <span className="w-2 h-2 bg-green-400 rounded-full" aria-hidden="true" />
+                ISO 9001 Certified &nbsp;·&nbsp; GSTIN: {CONTACT_INFO.gstin}
               </div>
-
-              {/* Social Links — replace # with your actual profile URLs */}
-              <div className="flex items-center gap-3">
-                {[
-                  {
-                    href: "#", // TODO: replace with your Facebook URL
-                    label: "Facebook",
-                    icon: (
-                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
-                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                      </svg>
-                    ),
-                  },
-                  {
-                    href: "#", // TODO: replace with your X (Twitter) URL
-                    label: "X (Twitter)",
-                    icon: (
-                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                      </svg>
-                    ),
-                  },
-                  {
-                    href: "#", // TODO: replace with your Instagram URL
-                    label: "Instagram",
-                    icon: (
-                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                        <circle cx="12" cy="12" r="4" />
-                        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
-                      </svg>
-                    ),
-                  },
-                  {
-                    href: "#", // TODO: replace with your YouTube URL
-                    label: "YouTube",
-                    icon: (
-                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
-                        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
-                        <polygon fill="#050D16" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
-                      </svg>
-                    ),
-                  },
-                  {
-                    href: "#", // TODO: replace with your LinkedIn URL
-                    label: "LinkedIn",
-                    icon: (
-                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
-                        <circle cx="4" cy="4" r="2" />
-                      </svg>
-                    ),
-                  },
-                ].map(({ href, label, icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#F47920] text-white/40 hover:text-white flex items-center justify-center transition-[background-color,color] duration-200"
-                  >
-                    {icon}
-                  </a>
-                ))}
-              </div>
+              {/* Add verified social profile icons here once official URLs are live */}
             </div>
 
-            {/* Quick Links — plain anchors; CSS scroll-behavior:smooth on <html> handles animation */}
+            {/* Services */}
             <div>
-              <h4 className="text-white font-bold mb-5 text-sm tracking-widest uppercase" style={DISPLAY}>Quick Links</h4>
+              <h3 className="text-white font-bold mb-5 text-sm tracking-widest uppercase" style={DISPLAY}>Services</h3>
+              <ul className="space-y-2.5">
+                {CAPABILITIES.map((cap) => (
+                  <li key={cap.slug}>
+                    <Link
+                      href={`/services/${cap.slug}`}
+                      className="text-white/70 hover:text-[#F47920] text-sm transition-colors duration-200"
+                    >
+                      {cap.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h3 className="text-white font-bold mb-5 text-sm tracking-widest uppercase" style={DISPLAY}>Quick Links</h3>
               <ul className="space-y-2.5">
                 {NAV_LINKS.map((link) => (
                   <li key={link.href}>
                     <a
                       href={`#${link.href}`}
-                      className="text-white/40 hover:text-[#F47920] text-sm transition-colors duration-200"
+                      className="text-white/70 hover:text-[#F47920] text-sm transition-colors duration-200"
                     >
                       {link.label}
                     </a>
@@ -884,16 +789,36 @@ export default function Home() {
 
             {/* Contact */}
             <div>
-              <h4 className="text-white font-bold mb-5 text-sm tracking-widest uppercase" style={DISPLAY}>Contact</h4>
-              <div className="space-y-3 text-sm text-white/40">
+              <h3 className="text-white font-bold mb-5 text-sm tracking-widest uppercase" style={DISPLAY}>Contact</h3>
+              <div className="space-y-3 text-sm text-white/70">
                 <p>No: 37, Athipalayam Road,<br />Chinnavedampatti,<br />Coimbatore – 641049</p>
-                <p><a href="tel:+919566657428" className="hover:text-[#F47920] transition-colors">+91 95666 57428</a></p>
-                <p><a href="#contact" className="hover:text-[#F47920] transition-colors">Email Us</a></p>
+                <p>
+                  <a
+                    href={CONTACT_INFO.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#F47920] hover:underline"
+                  >
+                    Directions on Google Maps →
+                  </a>
+                </p>
+                <p><a href={CONTACT_INFO.phones[0].href} className="hover:text-[#F47920] transition-colors">{CONTACT_INFO.phones[0].display}</a></p>
+                <p><a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-[#F47920] transition-colors">{CONTACT_INFO.email}</a></p>
+                <p>
+                  <a
+                    href={CONTACT_INFO.profilePdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#F47920] transition-colors"
+                  >
+                    Company Profile (PDF) ↓
+                  </a>
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/25">
+          <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
             <span>© {new Date().getFullYear()} GreenMech Automation. All rights reserved.</span>
             <span>Coimbatore, Tamil Nadu, India</span>
           </div>

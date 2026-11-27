@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Rajdhani, DM_Sans, Bebas_Neue, Share_Tech_Mono } from "next/font/google";
+import {
+  CAPABILITIES,
+  CONTACT_INFO,
+  SITE_DESC,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/data/siteData";
 import "./globals.css";
 
 const rajdhani = Rajdhani({
@@ -34,33 +42,27 @@ export const viewport: Viewport = {
   themeColor: "#05080D",
 };
 
-// Update SITE_URL to your production domain before deploying
-const SITE_URL = "https://greenmech.in";
-const SITE_TITLE = "GreenMech Automation | CNC & VMC Machining Coimbatore";
-const SITE_DESC =
-  "ISO 9001 certified CNC & VMC precision machining in Coimbatore — aerospace, oil & gas, automotive components. Surface grinding specialists. TUV India certified.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s | GreenMech Automation",
+    template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESC,
   keywords: [
     "CNC machining Coimbatore",
     "VMC machining Tamil Nadu",
-    "precision machining",
-    "surface grinding",
-    "CNC turning",
+    "precision machining Coimbatore",
+    "surface grinding Coimbatore",
+    "CNC turning job works",
     "aerospace components",
     "oil gas components",
     "ISO 9001 certified machining",
     "GreenMech Automation",
-    "job works Coimbatore",
+    "VMC job works Coimbatore",
   ],
-  authors: [{ name: "GreenMech Automation" }],
-  creator: "GreenMech Automation",
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
   robots: {
     index: true,
     follow: true,
@@ -71,23 +73,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    siteName: "GreenMech Automation",
+    siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESC,
-    images: [
-      {
-        url: "/greenmech-logo.png",
-        width: 512,
-        height: 512,
-        alt: "GreenMech Automation – Precision Machining Coimbatore",
-      },
-    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESC,
-    images: ["/greenmech-logo.png"],
   },
 };
 
@@ -95,27 +88,33 @@ const LD_JSON = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": `${SITE_URL}/#business`,
-  name: "GreenMech Automation",
+  name: SITE_NAME,
   description: SITE_DESC,
   url: SITE_URL,
-  logo: `${SITE_URL}/greenmech-logo.png`,
-  image: `${SITE_URL}/greenmech-logo.png`,
-  telephone: ["+919566657428", "+919384947902"],
-  email: "greenmechcbe@gmail.com",
-  taxID: "33AAXFG6115F1ZC",
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/greenmech-logo-512.png`,
+    width: 512,
+    height: 512,
+  },
+  image: `${SITE_URL}/opengraph-image`,
+  telephone: CONTACT_INFO.phones.map((p) => p.schema),
+  email: CONTACT_INFO.email,
+  taxID: CONTACT_INFO.gstin,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "No: 37, Athipalayam Road, Chinnavedampatti",
-    addressLocality: "Coimbatore",
-    addressRegion: "Tamil Nadu",
-    postalCode: "641049",
-    addressCountry: "IN",
+    streetAddress: CONTACT_INFO.streetAddress,
+    addressLocality: CONTACT_INFO.addressLocality,
+    addressRegion: CONTACT_INFO.addressRegion,
+    postalCode: CONTACT_INFO.postalCode,
+    addressCountry: CONTACT_INFO.addressCountry,
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 11.0168,
-    longitude: 76.9558,
+    latitude: CONTACT_INFO.geo.latitude,
+    longitude: CONTACT_INFO.geo.longitude,
   },
+  hasMap: CONTACT_INFO.googleMapsUrl,
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -125,18 +124,13 @@ const LD_JSON = {
     },
   ],
   areaServed: { "@type": "Country", name: "India" },
-  // TODO: replace # values with your actual social profile URLs
-  sameAs: [
-    "https://www.facebook.com/",       // replace with your Facebook page URL
-    "https://twitter.com/",            // replace with your X/Twitter profile URL
-    "https://www.instagram.com/",      // replace with your Instagram profile URL
-    "https://www.youtube.com/",        // replace with your YouTube channel URL
-    "https://www.linkedin.com/",       // replace with your LinkedIn page URL
-  ],
+  // Add verified brand profile URLs (LinkedIn, IndiaMART, Google Business Profile, etc.) to sameAs once live.
   knowsAbout: [
     "CNC Machining",
     "VMC Machining",
     "Surface Grinding",
+    "Heavy Rough Milling",
+    "M1TR DRO Milling",
     "Precision Engineering",
     "Aerospace Components",
     "Oil & Gas Components",
@@ -146,6 +140,19 @@ const LD_JSON = {
     credentialCategory: "certification",
     name: "ISO 9001",
     recognizedBy: { "@type": "Organization", name: "TUV India" },
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Precision Machining Services",
+    itemListElement: CAPABILITIES.map((cap) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: cap.name,
+        description: cap.desc,
+        url: `${SITE_URL}/services/${cap.slug}`,
+      },
+    })),
   },
 };
 
@@ -158,6 +165,12 @@ export default function RootLayout({
       className={`${rajdhani.variable} ${dmSans.variable} ${bebasNeue.variable} ${shareTechMono.variable}`}
     >
       <body className="antialiased" suppressHydrationWarning>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#F47920] focus:text-[#071523] focus:font-bold focus:text-sm focus:shadow-xl"
+        >
+          Skip to main content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_JSON) }}

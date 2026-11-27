@@ -2,14 +2,19 @@
 
 > ISO 9001 certified precision machining company in Coimbatore, Tamil Nadu, India.
 
-GreenMech Automation is a premier provider of CNC turning, VMC milling, and surface grinding services. We serve industries including aerospace, oil & gas, wind energy, automotive, and automation. Certified by TUV India under ISO 9001.
+GreenMech Automation is a premier provider of CNC turning, VMC milling, surface grinding with HMI, heavy rough milling, and M1TR DRO milling services, operating 26+ precision machines across 14 models. We serve industries including aerospace, oil & gas, wind energy, automotive, valve components, jigs & fixtures, and industrial automation. Certified by TUV India under ISO 9001.
+
+## Website & Downloads
+- Homepage: https://greenmech.in/
+- Company Profile (PDF): https://greenmech.in/greenmech-automation-company-profile.pdf
+- Google Maps: https://www.google.com/maps/place/GreenMech+Automation/@11.0508172,76.9833319,17z/data=!4m6!3m5!1s0x3ba85b1ea3278a01:0xf905623c3ec98acc!8m2!3d11.0508172!4d76.9833319!16s%2Fg%2F11jzp5nv06
 
 ## Services
-- VMC (Vertical Machining Centre) Machining
-- CNC Turning
-- Surface Grinding with HMI
-- Heavy Rough Milling
-- M1TR DRO Milling
+- VMC (Vertical Machining Centre) Machining (up to 1600 × 840 × 800 mm): https://greenmech.in/services/vmc-machining
+- Surface Grinding with HMI (up to 1500 × 600 × 600 mm): https://greenmech.in/services/surface-grinding
+- CNC Turning & Machining (Dia. 250 × 500 mm length, 65 mm chuck bore): https://greenmech.in/services/cnc-turning
+- Heavy Rough Milling (up to 1600 × 400 × 400 mm): https://greenmech.in/services/heavy-rough-milling
+- M1TR DRO Milling (up to 850 × 400 × 300 mm): https://greenmech.in/services/m1tr-machining
 
 ## Industries Served
 - Aerospace

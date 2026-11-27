@@ -49,9 +49,10 @@ function resetSpark(s: Spark, W: number, H: number) {
 // ─── Static data ──────────────────────────────────────────────────────────────
 const SLIDES = [
   {
-    line1: "Perfection",
-    line2: "in Precision.",
-    sub: "CNC Turning · VMC Machining · Precision Components for global industries.",
+    line1: "Precision CNC & VMC",
+    line2: "Machining.",
+    sub: "Perfection in Precision — ISO 9001 certified CNC turning, VMC milling & surface grinding in Coimbatore.",
+    compact: true,
   },
   {
     line1: "Specialists in non-standard, made-to-order",
@@ -67,8 +68,8 @@ const SLIDES = [
 ];
 
 const STATS = [
-  { label: "COMPONENTS / MO",   target: 500 },
-  { label: "PRECISION MACHINES", target: 13  },
+  { label: "COMPONENTS / MO",    target: 500 },
+  { label: "PRECISION MACHINES", target: 26  },
   { label: "YEARS EXPERIENCE",   target: 9   },
 ];
 
@@ -89,42 +90,60 @@ const GEAR_PATHS = GEARS.map(({ cx, cy, outerR, innerR, teeth }) =>
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function HeroSection() {
   const onScrollTo = useCallback((id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
   }, []);
+
   const [activeSlide, setActiveSlide] = useState(0);
   const [counted,     setCounted    ] = useState(false);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const canvasRef  = useRef<HTMLCanvasElement>(null);
   const timerRef   = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pausedRef  = useRef(false);
   const statsRef   = useRef<HTMLDivElement>(null);
   const countEls   = useRef<(HTMLSpanElement | null)[]>([]);
 
-  // ── Slide auto-advance ──────────────────────────────────────────────────────
+  // ── Slide auto-advance (respects reduced motion + pauses on hover/focus) ───
+  const startTimer = useCallback(() => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timerRef.current = setInterval(() => {
+      if (!pausedRef.current) {
+        setActiveSlide((p) => (p + 1) % SLIDES.length);
+      }
+    }, 5000);
+  }, []);
+
   const goSlide = useCallback((i: number) => {
     setActiveSlide(i);
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => setActiveSlide(p => (p + 1) % 3), 5000);
-  }, []);
+    startTimer();
+  }, [startTimer]);
 
   useEffect(() => {
-    timerRef.current = setInterval(() => setActiveSlide(p => (p + 1) % 3), 5000);
+    startTimer();
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, []);
+  }, [startTimer]);
 
-  // ── Spark canvas ───────────────────────────────────────────────────────────
+  // ── Spark canvas (pauses offscreen + skips shadowBlur on mobile for INP) ──
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const section = sectionRef.current;
+    if (!canvas || !section) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let raf: number;
+    // Respect prefers-reduced-motion
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let raf = 0;
+    let isVisible = true;
     let sparks: Spark[] = [];
 
     const init = () => {
       canvas.width  = canvas.offsetWidth  || window.innerWidth;
       canvas.height = canvas.offsetHeight || window.innerHeight;
-      const sparkCount = canvas.width < 640 ? 30 : 80;
+      const sparkCount = canvas.width < 640 ? 24 : 70;
       sparks = Array.from({ length: sparkCount }, () => {
         const s: Spark = { x:0,y:0,vx:0,vy:0,gravity:0.1,life:0,decay:0.02,size:1,color:"#FF6B1A",trail:[] };
         resetSpark(s, canvas.width, canvas.height);
@@ -134,7 +153,9 @@ export default function HeroSection() {
     };
 
     const draw = () => {
+      if (!isVisible) return;
       const W = canvas.width, H = canvas.height;
+      const useGlow = W >= 768;
       ctx.clearRect(0, 0, W, H);
       let resets = 2 + Math.floor(Math.random() * 4);
 
@@ -164,10 +185,12 @@ export default function HeroSection() {
 
         // Spark dot
         ctx.save();
-        ctx.globalAlpha  = s.life;
-        ctx.shadowBlur   = 8;
-        ctx.shadowColor  = s.color;
-        ctx.fillStyle    = s.color;
+        ctx.globalAlpha = s.life;
+        if (useGlow) {
+          ctx.shadowBlur  = 8;
+          ctx.shadowColor = s.color;
+        }
+        ctx.fillStyle = s.color;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
         ctx.fill();
@@ -176,19 +199,29 @@ export default function HeroSection() {
       raf = requestAnimationFrame(draw);
     };
 
-    // Respect prefers-reduced-motion
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Pause canvas loop when hero scrolls out of viewport
+    const visObs = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (isVisible) raf = requestAnimationFrame(draw);
+    }, { threshold: 0.05 });
+    visObs.observe(section);
 
     // Defer init one frame so layout is complete
-    requestAnimationFrame(() => { init(); draw(); });
+    raf = requestAnimationFrame(() => { init(); draw(); });
 
-    const onResize = () => { cancelAnimationFrame(raf); init(); draw(); };
+    const onResize = () => { cancelAnimationFrame(raf); init(); if (isVisible) draw(); };
     window.addEventListener("resize", onResize);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); };
+    return () => {
+      visObs.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
-  // ── Count-up on scroll-into-view ───────────────────────────────────────────
+  // ── Count-up on scroll-into-view (skipped when reduced motion is preferred) ─
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = statsRef.current;
     if (!el) return;
     const obs = new IntersectionObserver(([entry]) => {
@@ -199,7 +232,7 @@ export default function HeroSection() {
           if (!span) return;
           const t0 = performance.now();
           const tick = (now: number) => {
-            const p    = Math.min((now - t0) / 1800, 1);
+            const p    = Math.min((now - t0) / 1400, 1);
             const ease = 1 - Math.pow(1 - p, 3);
             span.textContent = Math.floor(ease * target) + (p >= 1 ? "+" : "");
             if (p < 1) requestAnimationFrame(tick);
@@ -213,17 +246,17 @@ export default function HeroSection() {
   }, [counted]);
 
   return (
-    <section id="home" className="hero-root">
+    <section ref={sectionRef} id="home" className="hero-root">
       {/* CNC crosshair sweeps */}
-      <div className="cnc-h" />
-      <div className="cnc-v" />
+      <div className="cnc-h" aria-hidden="true" />
+      <div className="cnc-v" aria-hidden="true" />
 
       {/* Spark canvas (z-index 3, above grid, below text) */}
-      <canvas ref={canvasRef} className="hero-canvas" />
+      <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />
 
       {/* Gear SVG assembly (right ~55%, z-index 4) */}
-      <div className="hero-gear-wrap">
-        <svg viewBox="0 0 720 720" preserveAspectRatio="xMidYMid meet">
+      <div className="hero-gear-wrap" aria-hidden="true">
+        <svg aria-hidden="true" viewBox="0 0 720 720" preserveAspectRatio="xMidYMid meet">
           <defs>
             <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
               <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
@@ -282,12 +315,18 @@ export default function HeroSection() {
       {/* Hero content (z-index 10) */}
       <div className="hero-content-outer">
         <div className="hero-content-inner">
-          <div className="hero-text-col">
+          <div
+            className="hero-text-col"
+            onMouseEnter={() => { pausedRef.current = true; }}
+            onMouseLeave={() => { pausedRef.current = false; }}
+            onFocus={() => { pausedRef.current = true; }}
+            onBlur={() => { pausedRef.current = false; }}
+          >
 
             {/* Status pill badge */}
             <div className="hero-badge">
-              <span className="h-blink hero-badge-dot" />
-              <span className="hero-badge-text">PRECISION MACHINE · COIMBATORE</span>
+              <span className="h-blink hero-badge-dot" aria-hidden="true" />
+              <span className="hero-badge-text">ISO 9001 CERTIFIED · COIMBATORE, INDIA</span>
             </div>
 
             {/* Three text slides */}
@@ -295,7 +334,11 @@ export default function HeroSection() {
               {SLIDES.map((s, i) => {
                 const HeadingTag = i === 0 ? "h1" : "div";
                 return (
-                  <div key={i} className={`hero-slide${activeSlide === i ? " active" : ""}`} aria-hidden={activeSlide !== i}>
+                  <div
+                    key={i}
+                    className={`hero-slide${i === 0 ? " hero-slide--primary" : ""}${activeSlide === i ? " active" : ""}`}
+                    aria-hidden={i !== 0 && activeSlide !== i}
+                  >
                     <HeadingTag className={`hero-heading${s.compact ? " hero-heading--compact" : ""}`}>
                       {s.line1}{" "}
                       <br />
@@ -308,14 +351,18 @@ export default function HeroSection() {
             </div>
 
             {/* Slide dot indicators */}
-            <div className="hero-dots">
+            <div className="hero-dots" role="group" aria-label="Hero headline slides">
               {SLIDES.map((_, i) => (
                 <button
                   key={i}
+                  type="button"
                   onClick={() => goSlide(i)}
-                  aria-label={`Slide ${i + 1}`}
+                  aria-label={`Show slide ${i + 1} of ${SLIDES.length}`}
+                  aria-current={activeSlide === i ? "true" : undefined}
                   className={`hero-dot-btn${activeSlide === i ? " active" : ""}`}
-                />
+                >
+                  <span className="hero-dot-pill" aria-hidden="true" />
+                </button>
               ))}
             </div>
 
@@ -334,7 +381,7 @@ export default function HeroSection() {
               {STATS.map((stat, i) => (
                 <div key={i}>
                   <div className="hero-stat-num">
-                    <span ref={el => { countEls.current[i] = el; }}>0</span>
+                    <span ref={el => { countEls.current[i] = el; }}>{stat.target}+</span>
                   </div>
                   <div className="hero-stat-label">{stat.label}</div>
                 </div>
@@ -355,7 +402,7 @@ export default function HeroSection() {
       </div>
 
       {/* Scroll indicator (bottom-centre) */}
-      <div className="hero-scroll">
+      <div className="hero-scroll" aria-hidden="true">
         <span className="hero-scroll-text">SCROLL</span>
         <div className="h-scroll-line" />
       </div>
