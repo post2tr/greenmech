@@ -54,9 +54,10 @@ const SLIDES = [
     sub: "CNC Turning · VMC Machining · Precision Components for global industries.",
   },
   {
-    line1: "Job Works",
-    line2: "Excellence.",
+    line1: "Specialists in non-standard, made-to-order",
+    line2: "CNC & VMC components",
     sub: "High-precision job works from the heart of Coimbatore's industrial hub.",
+    compact: true,
   },
   {
     line1: "Manufacturing",
@@ -295,8 +296,9 @@ export default function HeroSection() {
                 const HeadingTag = i === 0 ? "h1" : "div";
                 return (
                   <div key={i} className={`hero-slide${activeSlide === i ? " active" : ""}`} aria-hidden={activeSlide !== i}>
-                    <HeadingTag className="hero-heading">
-                      {s.line1}<br />
+                    <HeadingTag className={`hero-heading${s.compact ? " hero-heading--compact" : ""}`}>
+                      {s.line1}{" "}
+                      <br />
                       <span className="hero-heading-accent">{s.line2}</span>
                     </HeadingTag>
                     <p className="hero-sub">{s.sub}</p>
