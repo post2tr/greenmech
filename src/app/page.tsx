@@ -654,24 +654,39 @@ export default function Home() {
             <h2 className="text-4xl lg:text-5xl font-bold text-white mb-12 section-title-center" style={DISPLAY}>
               Our Valued Customers
             </h2>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              {[
-                { src: "/teal.jpeg", alt: "TEAL – Titan Engineering & Automation Limited" },
-                { src: "/indo-mim.jpeg", alt: "INDO-MIM – Complexity Simplified" },
-                { src: "/sfo-technologies.png", alt: "SFO Technologies – A NeST Group Company", customClass: "h-24" },
-              ].map((c) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {(
+                [
+                  { src: "/teal.jpeg", alt: "TEAL – Titan Engineering & Automation Limited" },
+                  { src: "/sfo-technologies.png", alt: "SFO Technologies – A NeST Group Company", customClass: "h-24" },
+                  { src: "/indo-mim.jpeg", alt: "INDO-MIM – Complexity Simplified" },
+                  { src: "/palakkad-surgical.png", alt: "Palakkad Surgical Industries (PSI Medical)" },
+                  { src: "/premier-evolvics.png", alt: "Premier Evolvics", customClass: "h-12" },
+                  { src: "/alveonic.png", alt: "Alveonic Medical Systems", customClass: "h-16" },
+                  {
+                    src: "/dutch-plantin.png",
+                    alt: "Dutch Plantin Coir India",
+                    customClass: "h-14",
+                    wrapClass: "bg-[#0b2d1d] px-4 py-2.5 rounded-xl",
+                  },
+                  { src: "/supercold.png", alt: "Supercold Refrigeration Systems", customClass: "h-16" },
+                  { src: "/qq-solutions.webp", alt: "Q and Q Solutions", customClass: "h-24" },
+                ] as Array<{ src: string; alt: string; customClass?: string; wrapClass?: string }>
+              ).map((c) => (
                 <div
                   key={c.src}
-                  className="bg-white backdrop-blur-sm border border-white/20 rounded-2xl px-10 py-7 flex items-center justify-center text-center hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/40 transition-[transform,box-shadow] duration-300 min-w-[260px] h-[130px]"
+                  className="bg-white backdrop-blur-sm border border-white/20 rounded-2xl px-8 py-6 flex items-center justify-center text-center hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/40 transition-[transform,box-shadow] duration-300 h-[130px]"
                 >
-                  <Image
-                    src={c.src}
-                    alt={c.alt}
-                    width={200}
-                    height={56}
-                    loading="lazy"
-                    className={`${c.customClass || "h-14"} w-auto max-w-full max-h-full object-contain`}
-                  />
+                  <div className={`flex items-center justify-center max-w-full max-h-full ${c.wrapClass || ""}`}>
+                    <Image
+                      src={c.src}
+                      alt={c.alt}
+                      width={200}
+                      height={56}
+                      loading="lazy"
+                      className={`${c.customClass || "h-14"} w-auto max-w-full max-h-full object-contain`}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
