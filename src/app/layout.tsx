@@ -3,6 +3,7 @@ import { Rajdhani, DM_Sans, Bebas_Neue, Share_Tech_Mono } from "next/font/google
 import {
   CAPABILITIES,
   CONTACT_INFO,
+  FOUNDED_YEAR,
   SITE_DESC,
   SITE_NAME,
   SITE_TITLE,
@@ -90,6 +91,7 @@ const LD_JSON = {
   "@type": "LocalBusiness",
   "@id": `${SITE_URL}/#business`,
   name: SITE_NAME,
+  foundingDate: String(FOUNDED_YEAR),
   description: SITE_DESC,
   url: SITE_URL,
   logo: {

@@ -76,11 +76,12 @@ export default function NavbarClient() {
               width={72}
               height={72}
               priority
-              className="w-[72px] h-[72px] shrink-0 object-cover rounded-full overflow-hidden drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite] motion-reduce:animate-none"
+              className="w-[72px] h-[72px] shrink-0 object-cover rounded-full overflow-hidden drop-shadow-[0_0_10px_rgba(255,255,255,0.7)]"
             />
-            <div className="text-left leading-tight">
-              <span className="block text-[#1B72B8] font-bold text-3xl" style={DISPLAY}>GreenMech</span>
-              <span className="block text-[#F47920] text-lg font-bold tracking-widest uppercase">Automation</span>
+            <div className="text-left">
+              <span className="block text-[#1B72B8] font-bold text-2xl md:text-3xl leading-none" style={DISPLAY}>GreenMech</span>
+              <span className="block text-[#F47920] text-sm md:text-base font-bold tracking-widest uppercase leading-tight">Automation</span>
+              <span className="block text-white/75 text-[10px] md:text-[11px] font-medium tracking-[0.12em] leading-tight mt-0.5">We Build What Builds</span>
             </div>
           </Link>
 

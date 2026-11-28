@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { FOUNDED_YEAR, YEARS_EXPERIENCE } from "@/data/siteData";
 
 // ─── Gear tooth path generator ───────────────────────────────────────────────
 function makeGearPath(
@@ -63,14 +64,14 @@ const SLIDES = [
   {
     line1: "Manufacturing",
     line2: "Trust.",
-    sub: "A decade of engineering excellence. Trusted by leading manufacturers.",
+    sub: `${YEARS_EXPERIENCE}+ years of engineering excellence since ${FOUNDED_YEAR}. Trusted by leading manufacturers.`,
   },
 ];
 
-const STATS = [
+const STATS: Array<{ label: string; target: number; dynamicFromYear?: number; suffix?: string }> = [
   { label: "COMPONENTS / MO",    target: 500 },
   { label: "PRECISION MACHINES", target: 26  },
-  { label: "YEARS EXPERIENCE",   target: 9   },
+  { label: `Est. ${FOUNDED_YEAR}`, target: YEARS_EXPERIENCE, dynamicFromYear: FOUNDED_YEAR, suffix: "+ YRS" },
 ];
 
 // Gears: all mesh with the central large gear (360,360,R=180)
@@ -221,20 +222,35 @@ export default function HeroSection() {
 
   // ── Count-up on scroll-into-view (skipped when reduced motion is preferred) ─
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const resolveTarget = (stat: (typeof STATS)[number]) =>
+      stat.dynamicFromYear
+        ? Math.max(stat.target, new Date().getFullYear() - stat.dynamicFromYear)
+        : stat.target;
+
+    // Ensure displayed value stays current even if statically built in a prior year
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      STATS.forEach((stat, i) => {
+        const span = countEls.current[i];
+        if (span) span.textContent = `${resolveTarget(stat)}${stat.suffix ?? "+"}`;
+      });
+      return;
+    }
+
     const el = statsRef.current;
     if (!el) return;
     const obs = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !counted) {
         setCounted(true);
-        STATS.forEach(({ target }, i) => {
+        STATS.forEach((stat, i) => {
           const span = countEls.current[i];
           if (!span) return;
+          const finalTarget = resolveTarget(stat);
+          const suffix = stat.suffix ?? "+";
           const t0 = performance.now();
           const tick = (now: number) => {
             const p    = Math.min((now - t0) / 1400, 1);
             const ease = 1 - Math.pow(1 - p, 3);
-            span.textContent = Math.floor(ease * target) + (p >= 1 ? "+" : "");
+            span.textContent = Math.floor(ease * finalTarget) + (p >= 1 ? suffix : "");
             if (p < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);
@@ -381,7 +397,7 @@ export default function HeroSection() {
               {STATS.map((stat, i) => (
                 <div key={i}>
                   <div className="hero-stat-num">
-                    <span ref={el => { countEls.current[i] = el; }}>{stat.target}+</span>
+                    <span ref={el => { countEls.current[i] = el; }}>{stat.target}{stat.suffix ?? "+"}</span>
                   </div>
                   <div className="hero-stat-label">{stat.label}</div>
                 </div>

@@ -7,12 +7,14 @@ import {
   CAPABILITIES,
   CONTACT_INFO,
   FAQS,
+  FOUNDED_YEAR,
   INDUSTRIES,
   MACHINERY_CATEGORIES,
   NAV_LINKS,
   PORTFOLIO_ITEMS,
   QUALITY_INSTRUMENTS,
   SOCIAL_LINKS,
+  YEARS_EXPERIENCE,
 } from "@/data/siteData";
 
 const PortfolioSection = dynamic(() => import("@/components/PortfolioSection"));
@@ -112,7 +114,7 @@ function IconCheckCircle({ className = "w-6 h-6" }: { className?: string }) {
 }
 
 const WHY_CHOOSE = [
-  { title: "Deep Industry Expertise", desc: "Decades of hands-on experience in precision machining across diverse industrial sectors.", Icon: IconAward },
+  { title: "Deep Industry Expertise", desc: `${YEARS_EXPERIENCE}+ years of hands-on experience in precision machining across diverse industrial sectors.`, Icon: IconAward },
   { title: "Advanced Technology", desc: "Cutting-edge CNC & VMC machines from global manufacturers ensure exceptional accuracy.", Icon: IconCpu },
   { title: "Uncompromising Quality", desc: "Rigorous multi-stage inspections with calibrated instruments guarantee defect-free components.", Icon: IconShield },
   { title: "Customized Solutions", desc: "Tailored machining solutions precisely engineered to meet your unique production requirements.", Icon: IconSettings },
@@ -209,9 +211,9 @@ export default function Home() {
                   a commitment to quality and efficiency.
                 </p>
                 <p className="text-[#4A6B8C] leading-relaxed mb-8">
-                  Based in Coimbatore — India&apos;s precision machining hub — we combine decades of hands-on expertise with
-                  cutting-edge machinery from world-class manufacturers to serve clients in aerospace, oil &amp; gas, wind
-                  energy, automobiles, and more.
+                  Based in Coimbatore — India&apos;s precision machining hub — we combine {YEARS_EXPERIENCE}+ years of hands-on
+                  expertise since {FOUNDED_YEAR} with cutting-edge machinery from world-class manufacturers to serve clients in
+                  aerospace, oil &amp; gas, wind energy, automobiles, and more.
                 </p>
                 <div className="grid grid-cols-2 gap-3 mb-8">
                   {[
@@ -739,7 +741,7 @@ export default function Home() {
             {/* Brand */}
             <div className="md:col-span-2">
               <div className="flex items-center gap-2.5 mb-5">
-                <Image src="/greenmech-logo.png" alt="GreenMech Automation logo" width={72} height={72} loading="lazy" className="w-[72px] h-[72px] shrink-0 object-cover rounded-full overflow-hidden drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] animate-[spin_5s_linear_infinite] motion-reduce:animate-none" />
+                <Image src="/greenmech-logo.png" alt="GreenMech Automation logo" width={72} height={72} loading="lazy" className="w-[72px] h-[72px] shrink-0 object-cover rounded-full overflow-hidden drop-shadow-[0_0_10px_rgba(255,255,255,0.7)]" />
                 <div>
                   <span className="block text-white font-bold text-3xl" style={DISPLAY}>GreenMech Automation</span>
                   <span className="block text-[#F47920] text-xl font-bold tracking-wider">Perfection in Precision</span>
