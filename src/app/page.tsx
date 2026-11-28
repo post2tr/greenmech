@@ -128,6 +128,7 @@ const CUSTOMERS: Array<{ src: string; alt: string; href: string; customClass?: s
   { src: "/dutch-plantin-logo.png", alt: "Dutch Plantin Coir India", href: "https://www.dutchplantin.com", customClass: "h-14" },
   { src: "/supercold.png", alt: "Supercold Refrigeration Systems", href: "https://supercoldindia.com", customClass: "h-16" },
   { src: "/qq-solutions.webp", alt: "Q and Q Solutions", href: "https://qqsworld.com", customClass: "h-24" },
+  { src: "/steerworld.svg", alt: "STEER World", href: "https://steerworld.com/en", customClass: "h-12" },
 ];
 
 const FAQ_LD_JSON = {
