@@ -7,6 +7,7 @@ import {
   SITE_NAME,
   SITE_TITLE,
   SITE_URL,
+  SOCIAL_LINKS,
 } from "@/data/siteData";
 import "./globals.css";
 
@@ -124,7 +125,7 @@ const LD_JSON = {
     },
   ],
   areaServed: { "@type": "Country", name: "India" },
-  // Add verified brand profile URLs (LinkedIn, IndiaMART, Google Business Profile, etc.) to sameAs once live.
+  sameAs: SOCIAL_LINKS.map((s) => s.href),
   knowsAbout: [
     "CNC Machining",
     "VMC Machining",

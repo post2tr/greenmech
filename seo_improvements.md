@@ -140,6 +140,6 @@
 ---
 
 ## Follow-Up Items Requiring Owner Input
-- **Real Social Media Profile URLs:** Once official Facebook, LinkedIn, Instagram, YouTube, or IndiaMART profile URLs are confirmed, add them to `LD_JSON.sameAs` in `src/app/layout.tsx` and re-enable social links in the footer.
+- **Real Social Media Profile URLs:** Updated (`2026-11-29`) — added official Facebook (`https://www.facebook.com/profile.php?id=61596884857047`) and Instagram (`https://www.instagram.com/greenmech.automation/`) profiles to `SOCIAL_LINKS`, `LD_JSON.sameAs`, Footer, and `public/llms.txt`. Additional profiles (LinkedIn, YouTube, IndiaMART) can be appended to `SOCIAL_LINKS` once available.
 - **Exact Factory GPS Pin:** Completed (`2026-11-28`) — verified from Google Maps (`11.0508172, 76.9833319`) and added `hasMap` to `LocalBusiness` JSON-LD.
 - **Google Search Console & Branded Email:** Verify `greenmech.in` in Google Search Console (DNS or meta tag), submit `https://greenmech.in/sitemap.xml`, and consider transitioning from Gmail to a domain email (e.g., `sales@greenmech.in`).

@@ -12,6 +12,7 @@ import {
   NAV_LINKS,
   PORTFOLIO_ITEMS,
   QUALITY_INSTRUMENTS,
+  SOCIAL_LINKS,
 } from "@/data/siteData";
 
 const PortfolioSection = dynamic(() => import("@/components/PortfolioSection"));
@@ -747,11 +748,35 @@ export default function Home() {
               <p className="text-white/70 text-sm leading-relaxed max-w-xs mb-5">
                 Premier provider of CNC, VMC &amp; surface grinding precision machining from Coimbatore, Tamil Nadu, India.
               </p>
-              <div className="flex items-center gap-2 text-xs text-white/60">
+              <div className="flex items-center gap-2 text-xs text-white/60 mb-6">
                 <span className="w-2 h-2 bg-green-400 rounded-full" aria-hidden="true" />
                 ISO 9001 Certified &nbsp;·&nbsp; GSTIN: {CONTACT_INFO.gstin}
               </div>
-              {/* Add verified social profile icons here once official URLs are live */}
+              <div className="flex items-center gap-3">
+                {SOCIAL_LINKS.map(({ id, label, href }) => (
+                  <a
+                    key={id}
+                    href={href}
+                    aria-label={`GreenMech Automation on ${label}`}
+                    title={`Follow us on ${label}`}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    className="w-10 h-10 rounded-lg bg-white/10 hover:bg-[#F47920] text-white/75 hover:text-white flex items-center justify-center transition-[background-color,color] duration-200"
+                  >
+                    {id === "facebook" ? (
+                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+                      </svg>
+                    )}
+                  </a>
+                ))}
+              </div>
             </div>
 
             {/* Services */}

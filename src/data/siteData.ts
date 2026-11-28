@@ -26,6 +26,19 @@ export const CONTACT_INFO = {
   profilePdfUrl: "/greenmech-automation-company-profile.pdf",
 } as const;
 
+export const SOCIAL_LINKS = [
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61596884857047",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/greenmech.automation/",
+  },
+] as const;
+
 export const NAV_LINKS = [
   { label: "Home", href: "home" },
   { label: "About", href: "about" },
