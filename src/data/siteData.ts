@@ -110,10 +110,10 @@ export const MACHINERY_CATEGORIES: MachineryCategory[] = [
     color: "#F47920",
     machines: [
       { no: 5, name: "CNC Turning", make: "LMW LL 20T L5", size: "Dia. 250 × 500 mm L", qty: 1, img: "/05-LMW-LL-20T-L5.png" },
-      { no: 6, name: "Surface Grinding", make: "LIVNICA KIKINDA – YUGOSLAVIA", size: "1500 × 600 × 500 mm", qty: 1 },
-      { no: 7, name: "Surface Grinding", make: "COSMOS", size: "1000 × 500 × 400 mm", qty: 1 },
-      { no: 8, name: "Surface Grinding", make: "ELB", size: "1000 × 350 × 400 mm", qty: 1 },
-      { no: 9, name: "Surface Grinding", make: "HITACHI – JAPAN", size: "1000 × 300 × 300 mm", qty: 1 },
+      { no: 6, name: "Surface Grinding", make: "LIVNICA KIKINDA – YUGOSLAVIA", size: "1500 × 600 × 500 mm", qty: 1, img: "/06-SG-Livnica-Kikinda.webp" },
+      { no: 7, name: "Surface Grinding", make: "COSMOS", size: "1000 × 500 × 400 mm", qty: 1, img: "/07-SG-Cosmos.webp" },
+      { no: 8, name: "Surface Grinding", make: "ELB", size: "1000 × 350 × 400 mm", qty: 1, img: "/08-SG-ELB.webp" },
+      { no: 9, name: "Surface Grinding", make: "HITACHI – JAPAN", size: "1000 × 300 × 300 mm", qty: 1, img: "/09-SG-Hitachi-Japan.webp" },
     ],
   },
   {
@@ -123,11 +123,11 @@ export const MACHINERY_CATEGORIES: MachineryCategory[] = [
     desc: "Versatile DRO-equipped and conventional milling machines for precise and repeatable component manufacture.",
     color: "#10B981",
     machines: [
-      { no: 10, name: "M1TR DRO Milling", make: "ESTEEM – TAIWAN", size: "850 × 400 × 300 mm", qty: 4 },
-      { no: 11, name: "Vertical Milling", make: "OKK – Japan", size: "1000 × 450 × 400 mm", qty: 1 },
-      { no: 12, name: "Universal Milling", make: "HMT", size: "1000 × 450 × 400 mm", qty: 1 },
-      { no: 13, name: "Horizontal Milling", make: "TOYODA – JAPAN", size: "800 × 400 × 350 mm", qty: 1 },
-      { no: 14, name: "Vertical Milling", make: "HOWA SANGYO – JAPAN", size: "700 × 350 × 300 mm", qty: 1 },
+      { no: 10, name: "M1TR DRO Milling", make: "ESTEEM – TAIWAN", size: "850 × 400 × 300 mm", qty: 4, img: "/10-M1TR-Esteem-Taiwan.webp" },
+      { no: 11, name: "Vertical Milling", make: "OKK – Japan", size: "1000 × 450 × 400 mm", qty: 1, img: "/11-VM-OKK-Japan.webp" },
+      { no: 12, name: "Universal Milling", make: "HMT", size: "1000 × 450 × 400 mm", qty: 1, img: "/12-UM-HMT.webp" },
+      { no: 13, name: "Horizontal Milling", make: "TOYODA – JAPAN", size: "800 × 400 × 350 mm", qty: 1, img: "/13-HM-Toyoda-Japan.webp" },
+      { no: 14, name: "Vertical Milling", make: "HOWA SANGYO – JAPAN", size: "700 × 350 × 300 mm", qty: 1, img: "/14-VM-Howa-Sangyo-Japan.webp" },
     ],
   },
 ];
