@@ -309,7 +309,18 @@ const PORTFOLIO_ALT_LABELS = [
   "Complex pocket-milled VMC engineering component",
 ] as const;
 
-export const PORTFOLIO_ITEMS = Array.from({ length: 39 }, (_, index) => {
+// Intrinsic pixel size of each /public/designportfolio image, in order (01 → 39).
+// Keeps the masonry grid free of layout shift. Update if a photo is replaced.
+const L: [number, number] = [2048, 1536]; // landscape 4:3
+const P: [number, number] = [1536, 2048]; // portrait 3:4
+const PORTFOLIO_DIMENSIONS: ReadonlyArray<[number, number]> = [
+  L, P, L, [1280, 576], P, L, P, L, L, L,
+  P, L, L, P, P, [720, 1280], P, L, P, P,
+  P, P, P, L, P, [2048, 1410], L, P, L, L,
+  P, P, L, L, L, L, L, [2048, 1152], P,
+];
+
+export const PORTFOLIO_ITEMS = PORTFOLIO_DIMENSIONS.map(([width, height], index) => {
   const num = String(index + 1).padStart(2, "0");
   const label = PORTFOLIO_ALT_LABELS[index % PORTFOLIO_ALT_LABELS.length];
   return {
@@ -320,6 +331,10 @@ export const PORTFOLIO_ITEMS = Array.from({ length: 39 }, (_, index) => {
 
 export function getAllMachines(): MachineItem[] {
   return MACHINERY_CATEGORIES.flatMap((c) => c.machines);
+    caption: label,
+    num,
+    width,
+    height,
 }
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
