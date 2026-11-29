@@ -39,6 +39,11 @@ export const SOCIAL_LINKS = [
     label: "Instagram",
     href: "https://www.instagram.com/greenmech.automation/",
   },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    href: "https://wa.me/919566657428",
+  },
 ] as const;
 
 export const NAV_LINKS = [
@@ -150,13 +155,13 @@ export const CAPABILITIES: ServiceItem[] = [
     headline: "VMC Machining Services in Coimbatore",
     metaTitle: "VMC Machining Coimbatore",
     metaDescription:
-      "Precision Vertical Machining Center (VMC) job works in Coimbatore up to 1600 × 840 × 800 mm across 13 VMC units. ISO 9001 TUV India certified.",
+      "Precision Vertical Machining Center (VMC) machined parts in Coimbatore up to 1600 × 840 × 800 mm across 13 VMC units. ISO 9001 TUV India certified.",
     specs: ["800 × 500 × 500 mm", "1100 × 650 × 600 mm", "1600 × 840 × 800 mm"],
     desc: "Vertical Machining Centers for complex multi-axis milling operations with exceptional positional accuracy.",
     longDesc:
       "GreenMech Automation operates 13 high-precision Vertical Machining Centers (COSMOS CVM 800, COSMOS CVM 1160, HURCO VMX-42, and BFW BMV-70) in Coimbatore to manufacture non-standard, made-to-order components for aerospace, oil & gas, automation, wind energy, and automotive OEMs.",
     highlights: [
-      "13 dedicated VMC machines for scalable batch and custom job-work capacity",
+      "13 dedicated VMC machines for scalable batch and custom machined parts capacity",
       "Large envelope machining up to 1600 × 840 × 800 mm on BFW BMV-70",
       "ISO 9001 quality control certified by TUV India with calibrated inspection",
       "Specialized in complex pockets, precision bores, jigs, fixtures, and valve bodies",
@@ -277,7 +282,7 @@ export const FAQS = [
       "Our VMC fleet handles workpieces up to 1600 × 840 × 800 mm (BFW BMV-70) alongside 11 COSMOS VMC units and a HURCO VMX-42. Our HMI-controlled surface grinding capacity reaches up to 1500 × 600 × 600 mm, and CNC turning supports up to Dia. 250 × 500 mm length.",
   },
   {
-    question: "Do you handle custom, non-standard, and made-to-order CNC & VMC job works?",
+    question: "Do you handle custom, non-standard, and made-to-order CNC & VMC machined parts?",
     answer:
       "Yes. We specialize in non-standard, made-to-order precision components as well as production batches for aerospace, oil & gas, wind energy, automotive, valve components, medical equipment, and industrial automation.",
   },
@@ -326,15 +331,15 @@ export const PORTFOLIO_ITEMS = PORTFOLIO_DIMENSIONS.map(([width, height], index)
   return {
     src: `/designportfolio/precision-machined-component-${num}.jpeg`,
     alt: `${label} – GreenMech Automation Coimbatore (#${num})`,
+    caption: label,
+    num,
+    width,
+    height,
   };
 });
 
 export function getAllMachines(): MachineItem[] {
   return MACHINERY_CATEGORIES.flatMap((c) => c.machines);
-    caption: label,
-    num,
-    width,
-    height,
 }
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {

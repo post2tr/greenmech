@@ -58,7 +58,7 @@ const SLIDES = [
   {
     line1: "Specialists in non-standard, made-to-order",
     line2: "CNC & VMC components",
-    sub: "High-precision job works from the heart of Coimbatore's industrial hub.",
+    sub: "High-precision machined parts from the heart of Coimbatore's industrial hub.",
     compact: true,
   },
   {

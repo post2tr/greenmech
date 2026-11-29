@@ -199,7 +199,7 @@ export default function Home() {
                   Premier Precision<br />Machining Solutions
                 </h2>
                 <p className="text-[#385578] leading-relaxed mb-5 text-lg">
-                  GreenMech Automation is a premier provider of precision machining solutions specializing in CNC, VMC, and
+                  GreenMech Automation is a premier provider of precision machining solutions specializing in VMC, CNC, and
                   surface grinding. Our expertise extends across multiple industries, delivering high-precision components with
                   a commitment to quality and efficiency.
                 </p>
@@ -602,7 +602,7 @@ export default function Home() {
                 Frequently Asked Questions
               </h2>
               <p className="mt-6 text-[#4A6B8C] max-w-xl mx-auto">
-                Key details on our ISO 9001 quality standards, machining capacities, and custom job-work quotes in Coimbatore.
+                Key details on our ISO 9001 quality standards, machining capacities, and custom machined parts quotes in Coimbatore.
               </p>
             </div>
             <div className="space-y-4">
@@ -741,7 +741,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-white/70 text-sm leading-relaxed max-w-xs mb-5">
-                Premier provider of CNC, VMC &amp; surface grinding precision machining from Coimbatore, Tamil Nadu, India.
+                Premier provider of VMC, CNC &amp; surface grinding precision machining from Coimbatore, Tamil Nadu, India.
               </p>
               <div className="flex items-center gap-2 text-xs text-white/60 mb-6">
                 <span className="w-2 h-2 bg-green-400 rounded-full" aria-hidden="true" />
@@ -752,21 +752,25 @@ export default function Home() {
                   <a
                     key={id}
                     href={href}
-                    aria-label={`GreenMech Automation on ${label}`}
-                    title={`Follow us on ${label}`}
+                    aria-label={id === "whatsapp" ? "Chat with GreenMech Automation on WhatsApp" : `GreenMech Automation on ${label}`}
+                    title={id === "whatsapp" ? "Chat on WhatsApp (+91 95666 57428)" : `Follow us on ${label}`}
                     rel="noopener noreferrer"
                     target="_blank"
-                    className="w-10 h-10 rounded-lg bg-white/10 hover:bg-[#F47920] text-white/75 hover:text-white flex items-center justify-center transition-[background-color,color] duration-200"
+                    className={`w-10 h-10 rounded-lg bg-white/10 ${id === "whatsapp" ? "hover:bg-[#25D366]" : "hover:bg-[#F47920]"} text-white/75 hover:text-white flex items-center justify-center transition-[background-color,color] duration-200`}
                   >
                     {id === "facebook" ? (
                       <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
                         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                       </svg>
-                    ) : (
+                    ) : id === "instagram" ? (
                       <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                         <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                         <circle cx="12" cy="12" r="4" />
                         <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" className="w-4.5 h-4.5" fill="currentColor" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.93 11.93 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42ZM12.07 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.89 9.89 0 0 1-1.52-5.28c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.46 9.92-9.95 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
                       </svg>
                     )}
                   </a>
