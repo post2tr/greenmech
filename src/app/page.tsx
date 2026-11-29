@@ -123,15 +123,8 @@ const WHY_CHOOSE = [
 
 const CUSTOMERS: Array<{ src: string; alt: string; href: string; customClass?: string }> = [
   { src: "/teal.jpeg", alt: "TEAL – Titan Engineering & Automation Limited", href: "https://www.titanteal.com" },
-  { src: "/sfo-technologies.png", alt: "SFO Technologies – A NeST Group Company", href: "https://sfotechnologies.net", customClass: "h-24" },
   { src: "/indo-mim.jpeg", alt: "INDO-MIM – Complexity Simplified", href: "https://www.indo-mim.com" },
-  { src: "/palakkad-surgical.png", alt: "Palakkad Surgical Industries (PSI Medical)", href: "https://psimedical.net" },
-  { src: "/premier-evolvics.png", alt: "Premier Evolvics", href: "https://www.premierevolvics.com", customClass: "h-12" },
-  { src: "/alveonic.png", alt: "Alveonic Medical Systems", href: "https://www.alveonic.com", customClass: "h-16" },
-  { src: "/dutch-plantin-logo.png", alt: "Dutch Plantin Coir India", href: "https://www.dutchplantin.com", customClass: "h-14" },
-  { src: "/supercold.png", alt: "Supercold Refrigeration Systems", href: "https://supercoldindia.com", customClass: "h-16" },
-  { src: "/qq-solutions.webp", alt: "Q and Q Solutions", href: "https://qqsworld.com", customClass: "h-24" },
-  { src: "/steerworld.svg", alt: "STEER World", href: "https://steerworld.com/en", customClass: "h-12" },
+  { src: "/sfo-technologies.png", alt: "SFO Technologies – A NeST Group Company", href: "https://sfotechnologies.net", customClass: "h-24" },
 ];
 
 const FAQ_LD_JSON = {
