@@ -4,8 +4,8 @@ export const SITE_TITLE = "GreenMech Automation | VMC & CNC Machining Coimbatore
 export const SITE_DESC =
   "ISO 9001 certified CNC & VMC precision machining in Coimbatore — aerospace, oil & gas, automotive components. Surface grinding specialists. TUV India certified.";
 export const LAST_UPDATED = "2026-11-28";
-export const FOUNDED_YEAR = 2011;
-export const YEARS_EXPERIENCE = Math.max(15, new Date().getFullYear() - FOUNDED_YEAR);
+export const FOUNDED_YEAR = 2010;
+export const YEARS_EXPERIENCE = Math.max(16, new Date().getFullYear() - FOUNDED_YEAR);
 
 export const CONTACT_INFO = {
   streetAddress: "No: 37, Athipalayam Road, Chinnavedampatti",
