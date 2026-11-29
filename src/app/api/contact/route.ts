@@ -2,6 +2,11 @@ import { Resend } from "resend";
 import { NextResponse } from "next/server";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "GreenMech Contact <onboarding@resend.dev>";
+const TO_EMAILS = (process.env.CONTACT_TO_EMAIL || "greenmechcbe@gmail.com")
+  .split(",")
+  .map((e) => e.trim())
+  .filter(Boolean);
 
 function escapeHtml(str: string): string {
   return str
@@ -30,8 +35,8 @@ export async function POST(req: Request) {
   const safeMessage = escapeHtml(String(message));
 
   const { error } = await resend.emails.send({
-    from: "GreenMech Contact <onboarding@resend.dev>",
-    to: "enmadhavan@gmail.com",
+    from: FROM_EMAIL,
+    to: TO_EMAILS,
     replyTo: email,
     subject: `New enquiry from ${safeName}${safeCompany ? ` — ${safeCompany}` : ""}`,
     html: `
@@ -45,7 +50,11 @@ export async function POST(req: Request) {
   });
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error("Resend send error:", error);
+    return NextResponse.json(
+      { error: "Unable to send your message right now. Please email greenmechcbe@gmail.com or call +91 95666 57428." },
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ success: true });
