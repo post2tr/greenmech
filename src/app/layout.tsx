@@ -41,7 +41,7 @@ const shareTechMono = Share_Tech_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#05080D",
+  themeColor: "#FFFFFF",
 };
 
 export const metadata: Metadata = {

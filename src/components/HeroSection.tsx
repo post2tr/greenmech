@@ -13,9 +13,9 @@ function makeGearPath(
   const totalSegs = teeth * 2;
   const pts: string[] = [];
   for (let i = 0; i < totalSegs; i++) {
-    const mid  = (i / totalSegs) * 2 * Math.PI - Math.PI / 2;
+    const mid = (i / totalSegs) * 2 * Math.PI - Math.PI / 2;
     const half = (Math.PI / totalSegs) * toothWidthFrac;
-    const r    = i % 2 === 0 ? outerR : innerR;
+    const r = i % 2 === 0 ? outerR : innerR;
     pts.push(`${(cx + r * Math.cos(mid - half)).toFixed(2)},${(cy + r * Math.sin(mid - half)).toFixed(2)}`);
     pts.push(`${(cx + r * Math.cos(mid + half)).toFixed(2)},${(cy + r * Math.sin(mid + half)).toFixed(2)}`);
   }
@@ -35,16 +35,16 @@ interface Spark {
 const SPARK_COLORS = ["#FF6B1A", "#FFB347", "#FF8C00"];
 
 function resetSpark(s: Spark, W: number, H: number) {
-  s.x       = W * (0.6 + Math.random() * 0.2);
-  s.y       = H * (0.35 + Math.random() * 0.35);
-  s.vx      = (Math.random() - 0.5) * 5;
-  s.vy      = -(0.5 + Math.random() * 4.5);
+  s.x = W * (0.6 + Math.random() * 0.2);
+  s.y = H * (0.35 + Math.random() * 0.35);
+  s.vx = (Math.random() - 0.5) * 5;
+  s.vy = -(0.5 + Math.random() * 4.5);
   s.gravity = 0.09 + Math.random() * 0.06;
-  s.life    = 1;
-  s.decay   = 0.008 + Math.random() * 0.018;
-  s.size    = 0.5 + Math.random() * 2.2;
-  s.color   = SPARK_COLORS[Math.floor(Math.random() * 3)];
-  s.trail   = [];
+  s.life = 1;
+  s.decay = 0.008 + Math.random() * 0.018;
+  s.size = 0.5 + Math.random() * 2.2;
+  s.color = SPARK_COLORS[Math.floor(Math.random() * 3)];
+  s.trail = [];
 }
 
 // ─── Static data ──────────────────────────────────────────────────────────────
@@ -69,18 +69,18 @@ const SLIDES = [
 ];
 
 const STATS: Array<{ label: string; target: number; dynamicFromYear?: number; suffix?: string }> = [
-  { label: "COMPONENTS / MO",    target: 500 },
-  { label: "PRECISION MACHINES", target: 26  },
+  { label: "COMPONENTS / MO", target: 500 },
+  { label: "PRECISION MACHINES", target: 26 },
   { label: `Est. ${FOUNDED_YEAR}`, target: YEARS_EXPERIENCE, dynamicFromYear: FOUNDED_YEAR, suffix: "+ YRS" },
 ];
 
 // Gears: all mesh with the central large gear (360,360,R=180)
 const GEARS = [
   { cx: 360, cy: 360, outerR: 180, innerR: 130, teeth: 28, cls: "g-large" },
-  { cx: 360, cy: 102, outerR: 78,  innerR: 54,  teeth: 16, cls: "g-med1"  },
-  { cx: 120, cy: 360, outerR: 60,  innerR: 42,  teeth: 12, cls: "g-med2"  },
-  { cx: 590, cy: 360, outerR: 50,  innerR: 34,  teeth: 10, cls: "g-sm1"   },
-  { cx: 360, cy: 580, outerR: 40,  innerR: 28,  teeth: 8,  cls: "g-sm2"   },
+  { cx: 360, cy: 102, outerR: 78, innerR: 54, teeth: 16, cls: "g-med1" },
+  { cx: 120, cy: 360, outerR: 60, innerR: 42, teeth: 12, cls: "g-med2" },
+  { cx: 590, cy: 360, outerR: 50, innerR: 34, teeth: 10, cls: "g-sm1" },
+  { cx: 360, cy: 580, outerR: 40, innerR: 28, teeth: 8, cls: "g-sm2" },
 ];
 
 // Precompute static gear paths once at module level
@@ -96,14 +96,14 @@ export default function HeroSection() {
   }, []);
 
   const [activeSlide, setActiveSlide] = useState(0);
-  const [counted,     setCounted    ] = useState(false);
+  const [counted, setCounted] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
-  const canvasRef  = useRef<HTMLCanvasElement>(null);
-  const timerRef   = useRef<ReturnType<typeof setInterval> | null>(null);
-  const pausedRef  = useRef(false);
-  const statsRef   = useRef<HTMLDivElement>(null);
-  const countEls   = useRef<(HTMLSpanElement | null)[]>([]);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pausedRef = useRef(false);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const countEls = useRef<(HTMLSpanElement | null)[]>([]);
 
   // ── Slide auto-advance (respects reduced motion + pauses on hover/focus) ───
   const startTimer = useCallback(() => {
@@ -142,11 +142,11 @@ export default function HeroSection() {
     let sparks: Spark[] = [];
 
     const init = () => {
-      canvas.width  = canvas.offsetWidth  || window.innerWidth;
+      canvas.width = canvas.offsetWidth || window.innerWidth;
       canvas.height = canvas.offsetHeight || window.innerHeight;
       const sparkCount = canvas.width < 640 ? 24 : 70;
       sparks = Array.from({ length: sparkCount }, () => {
-        const s: Spark = { x:0,y:0,vx:0,vy:0,gravity:0.1,life:0,decay:0.02,size:1,color:"#FF6B1A",trail:[] };
+        const s: Spark = { x: 0, y: 0, vx: 0, vy: 0, gravity: 0.1, life: 0, decay: 0.02, size: 1, color: "#FF6B1A", trail: [] };
         resetSpark(s, canvas.width, canvas.height);
         s.life = Math.random();
         return s;
@@ -164,8 +164,8 @@ export default function HeroSection() {
         s.trail.push({ x: s.x, y: s.y });
         if (s.trail.length > 5) s.trail.shift();
         s.vy += s.gravity;
-        s.x  += s.vx;
-        s.y  += s.vy;
+        s.x += s.vx;
+        s.y += s.vy;
         s.life -= s.decay;
 
         if (s.life <= 0) {
@@ -180,7 +180,7 @@ export default function HeroSection() {
           for (let t = 1; t < s.trail.length; t++) ctx.lineTo(s.trail[t].x, s.trail[t].y);
           const alpha = Math.floor(s.life * 60).toString(16).padStart(2, "0");
           ctx.strokeStyle = s.color + alpha;
-          ctx.lineWidth   = 0.5;
+          ctx.lineWidth = 0.5;
           ctx.stroke();
         }
 
@@ -188,7 +188,7 @@ export default function HeroSection() {
         ctx.save();
         ctx.globalAlpha = s.life;
         if (useGlow) {
-          ctx.shadowBlur  = 8;
+          ctx.shadowBlur = 8;
           ctx.shadowColor = s.color;
         }
         ctx.fillStyle = s.color;
@@ -248,7 +248,7 @@ export default function HeroSection() {
           const suffix = stat.suffix ?? "+";
           const t0 = performance.now();
           const tick = (now: number) => {
-            const p    = Math.min((now - t0) / 1400, 1);
+            const p = Math.min((now - t0) / 1400, 1);
             const ease = 1 - Math.pow(1 - p, 3);
             span.textContent = Math.floor(ease * finalTarget) + (p >= 1 ? suffix : "");
             if (p < 1) requestAnimationFrame(tick);

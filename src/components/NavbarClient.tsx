@@ -56,9 +56,9 @@ export default function NavbarClient() {
   return (
     <nav
       aria-label="Primary navigation"
-      className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow,border-color] duration-300 ${scrolled
-        ? "bg-[#071523]/95 backdrop-blur-md shadow-xl shadow-black/40 border-b border-white/5"
-        : "bg-transparent"
+      className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] bg-white border-b-2 border-[#F47920]/70 transition-[box-shadow] duration-300 ${scrolled
+        ? "shadow-xl shadow-[#0C1826]/20"
+        : "shadow-md shadow-[#0C1826]/10"
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -67,32 +67,36 @@ export default function NavbarClient() {
           <Link
             href="/#home"
             onClick={(e) => handleNavClick(e, "home")}
-            aria-label="GreenMech Automation – home"
-            className="flex items-center gap-2.5 group"
+            aria-label="GreenMech Automation – We Build What Builds – home"
+            className="flex items-center gap-2.5 group shrink-0"
           >
             <Image
               src="/greenmech-logo.png"
-              alt="GreenMech Automation logo"
+              alt="GreenMech Automation emblem"
               width={72}
               height={72}
               priority
-              className="w-[72px] h-[72px] shrink-0 object-cover rounded-full overflow-hidden drop-shadow-[0_0_10px_rgba(255,255,255,0.7)]"
+              className="w-[54px] h-[54px] md:w-[68px] md:h-[68px] shrink-0 object-cover rounded-full overflow-hidden ring-1 ring-[#C4D9EE] shadow-sm"
             />
-            <div className="text-left">
-              <span className="block text-[#1B72B8] font-bold text-2xl md:text-3xl leading-none" style={DISPLAY}>GreenMech</span>
-              <span className="block text-[#F47920] text-sm md:text-base font-bold tracking-widest uppercase leading-tight">Automation</span>
-              <span className="block text-white/75 text-[10px] md:text-[11px] font-medium tracking-[0.12em] leading-tight mt-0.5">We Build What Builds</span>
-            </div>
+            <Image
+              src="/greenmech-wordmark.png"
+              alt="GreenMech Automation – We Build What Builds"
+              width={152}
+              height={59}
+              priority
+              className="w-[124px] md:w-[152px] h-auto max-h-[52px] md:max-h-[62px] shrink-0 object-contain mix-blend-multiply"
+            />
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-0.5">
+          <div className="hidden lg:flex items-center gap-0.5" style={{ gap: "0.125rem" }}>
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={`/#${link.href}`}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="px-3 py-2 text-sm text-white/80 hover:text-[#F47920] transition-colors duration-200 font-medium tracking-wide"
+                className="px-3 py-2 text-sm text-[#0C1826] hover:text-[#F47920] transition-colors duration-200 font-semibold tracking-wide whitespace-nowrap"
+                style={{ padding: "0.5rem 0.75rem" }}
               >
                 {link.label}
               </Link>
@@ -100,8 +104,8 @@ export default function NavbarClient() {
             <Link
               href="/#contact"
               onClick={(e) => handleNavClick(e, "contact")}
-              className="ml-3 px-5 py-2.5 bg-[#F47920] text-[#071523] text-sm font-bold rounded-lg hover:bg-[#D36410] transition-colors duration-200 tracking-wider"
-              style={DISPLAY}
+              className="ml-3 px-5 py-2.5 bg-[#F47920] text-[#071523] text-sm font-bold rounded-lg hover:bg-[#D36410] transition-colors duration-200 tracking-wider whitespace-nowrap shrink-0"
+              style={{ ...DISPLAY, marginLeft: "0.75rem", padding: "0.625rem 1.25rem" }}
             >
               GET A QUOTE
             </Link>
@@ -110,7 +114,7 @@ export default function NavbarClient() {
           {/* Mobile Toggle */}
           <button
             type="button"
-            className="lg:hidden text-white p-2 rounded-lg"
+            className="lg:hidden text-[#0C1826] p-2 rounded-lg hover:bg-[#EFF7FF] transition-colors"
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
@@ -125,14 +129,14 @@ export default function NavbarClient() {
       {menuOpen && (
         <div
           id="mobile-nav-menu"
-          className="lg:hidden bg-[#071523]/98 backdrop-blur-md border-t border-white/10 px-5 pb-5 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
+          className="lg:hidden bg-white border-t border-[#C4D9EE] px-5 pb-5 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain shadow-xl"
         >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={`/#${link.href}`}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="block w-full text-left py-3.5 text-white/85 hover:text-[#F47920] transition-colors border-b border-white/5 text-sm font-medium"
+              className="block w-full text-left py-3.5 text-[#0C1826] hover:text-[#F47920] transition-colors border-b border-[#E4F0FF] text-sm font-semibold"
             >
               {link.label}
             </Link>

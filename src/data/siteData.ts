@@ -1,6 +1,6 @@
 export const SITE_URL = "https://greenmech.in";
 export const SITE_NAME = "GreenMech Automation";
-export const SITE_TITLE = "GreenMech Automation | CNC & VMC Machining Coimbatore";
+export const SITE_TITLE = "GreenMech Automation | VMC & CNC Machining Coimbatore";
 export const SITE_DESC =
   "ISO 9001 certified CNC & VMC precision machining in Coimbatore — aerospace, oil & gas, automotive components. Surface grinding specialists. TUV India certified.";
 export const LAST_UPDATED = "2026-11-28";
